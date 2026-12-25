@@ -1,69 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-deva: 'Tiro Devanagari Sanskrit', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* 1. Saffron & Warm Cream */
+/* 1. Serene Parchment Light */
 [data-theme="saffron"] {
-  --bg-base: #FDF8F0;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --bg-subtle: rgba(244, 232, 214, 0.72);
-  --bg-input: #FFFFFF;
-  --border: rgba(146, 86, 32, 0.16);
-  --border-glow: rgba(217, 107, 39, 0.45);
-  --text-primary: #2D180A;
-  --text-secondary: #6F4E37;
-  --text-muted: #9C7C63;
-  --accent: #D96B27;
-  --accent-2: #C59B27;
-  --accent-soft: rgba(217, 107, 39, 0.12);
-  --glow: rgba(217, 107, 39, 0.35);
-  --ring-track: rgba(146, 86, 32, 0.12);
-  --aura-1: rgba(234, 136, 56, 0.18);
-  --aura-2: rgba(197, 155, 39, 0.16);
+  --bg-base: #f9f5ee;
+  --bg-card: #ffffff;
+  --bg-subtle: #efe8dc;
+  --bg-input: #fcfaf6;
+  --border: rgba(42, 36, 31, 0.09);
+  --border-glow: rgba(184, 113, 24, 0.34);
+  --text-primary: #2a241f;
+  --text-secondary: #6f6255;
+  --text-muted: #8d7f70;
+  --accent: #b87118;
+  --accent-2: #4c7c59;
+  --accent-soft: rgba(184, 113, 24, 0.10);
+  --glow: rgba(184, 113, 24, 0.22);
+  --ring-track: rgba(42, 36, 31, 0.10);
+  --aura-1: rgba(184, 113, 24, 0.08);
+  --aura-2: rgba(76, 124, 89, 0.07);
 }
 
-/* 2. Midnight Meditation */
+/* 2. Warm Ashram Sandhya Dark */
 [data-theme="midnight"] {
-  --bg-base: #070B19;
-  --bg-card: rgba(15, 23, 42, 0.78);
-  --bg-subtle: rgba(30, 41, 59, 0.72);
-  --bg-input: rgba(11, 17, 32, 0.9);
-  --border: rgba(148, 163, 184, 0.16);
-  --border-glow: rgba(245, 158, 11, 0.5);
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --accent: #F59E0B;
-  --accent-2: #818CF8;
-  --accent-soft: rgba(245, 158, 11, 0.14);
-  --glow: rgba(245, 158, 11, 0.35);
-  --ring-track: rgba(148, 163, 184, 0.14);
-  --aura-1: rgba(99, 102, 241, 0.22);
-  --aura-2: rgba(245, 158, 11, 0.16);
+  --bg-base: #141210;
+  --bg-card: #1d1916;
+  --bg-subtle: #221d19;
+  --bg-input: #191613;
+  --border: rgba(242, 236, 227, 0.09);
+  --border-glow: rgba(212, 138, 41, 0.38);
+  --text-primary: #f2ece3;
+  --text-secondary: #9a8d7e;
+  --text-muted: #75695c;
+  --accent: #d48a29;
+  --accent-2: #6b9e78;
+  --accent-soft: rgba(212, 138, 41, 0.13);
+  --glow: rgba(212, 138, 41, 0.24);
+  --ring-track: rgba(242, 236, 227, 0.10);
+  --aura-1: rgba(212, 138, 41, 0.09);
+  --aura-2: rgba(107, 158, 120, 0.08);
 }
 
-/* 3. AMOLED Pure Black */
+/* 3. Quiet Evening Obsidian */
 [data-theme="amoled"] {
-  --bg-base: #000000;
-  --bg-card: rgba(10, 10, 12, 0.95);
-  --bg-subtle: rgba(22, 22, 26, 0.9);
-  --bg-input: #000000;
-  --border: rgba(255, 255, 255, 0.12);
-  --border-glow: rgba(234, 179, 8, 0.55);
-  --text-primary: #FAFAFA;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --accent: #EAB308;
-  --accent-2: #F97316;
-  --accent-soft: rgba(234, 179, 8, 0.14);
-  --glow: rgba(234, 179, 8, 0.32);
-  --ring-track: rgba(255, 255, 255, 0.10);
-  --aura-1: rgba(234, 179, 8, 0.08);
-  --aura-2: rgba(249, 115, 22, 0.06);
+  --bg-base: #0b0a09;
+  --bg-card: #12100e;
+  --bg-subtle: #161311;
+  --bg-input: #0e0c0b;
+  --border: rgba(242, 236, 227, 0.08);
+  --border-glow: rgba(212, 138, 41, 0.38);
+  --text-primary: #f2ece3;
+  --text-secondary: #9a8d7e;
+  --text-muted: #6e6357;
+  --accent: #d48a29;
+  --accent-2: #6b9e78;
+  --accent-soft: rgba(212, 138, 41, 0.13);
+  --glow: rgba(212, 138, 41, 0.22);
+  --ring-track: rgba(242, 236, 227, 0.08);
+  --aura-1: rgba(212, 138, 41, 0.06);
+  --aura-2: rgba(107, 158, 120, 0.05);
 }
 
 html, body {
@@ -76,11 +77,16 @@ html, body {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   overscroll-behavior-y: contain;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.24s ease, color 0.24s ease;
 }
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-devanagari {
+  font-family: var(--font-deva);
+  line-height: 1.85;
 }
 
 .font-mono-num {
@@ -91,15 +97,12 @@ html, body {
 @keyframes mantraBreath {
   0% {
     transform: scale(1);
-    text-shadow: 0 0 0 transparent;
   }
   40% {
-    transform: scale(1.06);
-    text-shadow: 0 0 28px var(--glow);
+    transform: scale(1.045);
   }
   100% {
     transform: scale(1);
-    text-shadow: 0 0 0 transparent;
   }
 }
 

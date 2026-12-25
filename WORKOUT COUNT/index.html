@@ -1,394 +1,671 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="parchment">
+<html lang="en" data-theme="sandhya">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sadhana Studio — Pranayam, Naam Jap, Sanskrit &amp; Workout</title>
+  <meta name="theme-color" id="metaThemeColor" content="#141210" />
+  <title>Sadhana Studio — Unified Ashram Wellness Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    /* =========================================================================
+       SADHANA STUDIO — UNIFIED WARM ASHRAM WELLNESS SANCTUARY DESIGN SYSTEM
+       Calm sandalwood-charcoal dark mode + serene parchment light mode
+       Harmonized with saffron-gold (#d48a29) and muted sage (#6b9e78) accents
+       ========================================================================= */
 
-    :root, [data-theme="parchment"] {
-      color-scheme: light;
-      --bg-primary: #FAF6F0;
-      --bg-secondary: #F3EDE3;
-      --bg-card: #FFFFFF;
-      --bg-card-solid: #FFFFFF;
-      --border-subtle: #E7E0D5;
-      --border-strong: #D4C8B8;
-      --text-primary: #1C1917;
-      --text-secondary: #57534E;
-      --accent: #B45309;
-      --accent-2: #0F766E;
-      --accent-soft: rgba(180, 83, 9, 0.09);
-      --on-accent: #FFFDF9;
-      --vermilion: #A63A2B;
-      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 12px -2px rgba(28, 25, 23, 0.03);
-      --shadow-lifted: 0 4px 16px -4px rgba(28, 25, 23, 0.08);
-      --surface-pill: #EFE8DC;
+    :root, [data-theme="sandhya"] {
+      color-scheme: dark;
+      --bg-primary: #141210;
+      --bg-secondary: #221d19;
+      --bg-card: #1d1916;
+      --bg-card-hover: #241f1b;
+      --bg-elevated: #27221d;
+      --bg-input: #191613;
+      --border-subtle: rgba(242, 236, 227, 0.085);
+      --border-strong: rgba(242, 236, 227, 0.16);
+      --text-primary: #f2ece3;
+      --text-secondary: #9a8d7e;
+      --text-tertiary: #75695c;
+      --accent: #d48a29;
+      --accent-hover: #df9638;
+      --accent-soft: rgba(212, 138, 41, 0.12);
+      --accent-border: rgba(212, 138, 41, 0.34);
+      --accent-text: #e2a452;
+      --accent-2: #6b9e78;
+      --accent-2-soft: rgba(107, 158, 120, 0.13);
+      --accent-2-border: rgba(107, 158, 120, 0.34);
+      --accent-2-text: #86b692;
+      --on-accent: #141210;
+      --danger: #c46e5d;
+      --danger-soft: rgba(196, 110, 93, 0.13);
+      --danger-border: rgba(196, 110, 93, 0.34);
+      --header-bg: rgba(20, 18, 16, 0.88);
+      --scrim: rgba(10, 9, 8, 0.72);
+      --disc-bg: radial-gradient(circle at 38% 32%, #28221d 0%, #191613 68%, #141210 100%);
+      --disc-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(242, 236, 227, 0.06);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(242, 236, 227, 0.03);
+      --aura-glow: radial-gradient(circle, rgba(107, 158, 120, 0.20) 0%, rgba(212, 138, 41, 0.10) 48%, transparent 72%);
+      --wash-top: radial-gradient(ellipse 75% 420px at 50% -140px, rgba(212, 138, 41, 0.055), transparent 72%);
     }
 
-    [data-theme="sandhya"] {
-      color-scheme: dark;
-      --bg-primary: #12100E;
-      --bg-secondary: #1E1A16;
-      --bg-card: #1B1815;
-      --bg-card-solid: #1B1815;
-      --border-subtle: #2E2924;
-      --border-strong: #433C35;
-      --text-primary: #F5EFE6;
-      --text-secondary: #B8AEA2;
-      --accent: #D97706;
-      --accent-2: #2DD4BF;
-      --accent-soft: rgba(217, 119, 6, 0.16);
-      --on-accent: #12100E;
-      --vermilion: #D9624B;
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.36);
-      --shadow-lifted: 0 10px 24px rgba(0, 0, 0, 0.5);
-      --surface-pill: #26211C;
+    [data-theme="parchment"] {
+      color-scheme: light;
+      --bg-primary: #f9f5ee;
+      --bg-secondary: #efe8dc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fcfaf6;
+      --bg-elevated: #f5efe4;
+      --bg-input: #fcfaf6;
+      --border-subtle: rgba(42, 36, 31, 0.09);
+      --border-strong: rgba(42, 36, 31, 0.18);
+      --text-primary: #2a241f;
+      --text-secondary: #6f6255;
+      --text-tertiary: #8d7f70;
+      --accent: #b87118;
+      --accent-hover: #a56414;
+      --accent-soft: rgba(184, 113, 24, 0.09);
+      --accent-border: rgba(184, 113, 24, 0.28);
+      --accent-text: #8f540c;
+      --accent-2: #4c7c59;
+      --accent-2-soft: rgba(76, 124, 89, 0.10);
+      --accent-2-border: rgba(76, 124, 89, 0.28);
+      --accent-2-text: #396244;
+      --on-accent: #fdfaf5;
+      --danger: #a24b3b;
+      --danger-soft: rgba(162, 75, 59, 0.10);
+      --danger-border: rgba(162, 75, 59, 0.28);
+      --header-bg: rgba(249, 245, 238, 0.90);
+      --scrim: rgba(42, 36, 31, 0.48);
+      --disc-bg: radial-gradient(circle at 38% 32%, #ffffff 0%, #f7f1e7 72%, #efe7da 100%);
+      --disc-shadow: 0 14px 32px -14px rgba(42, 36, 31, 0.18), inset 0 1px 0 #ffffff;
+      --card-shadow: 0 1px 3px rgba(42, 36, 31, 0.04), 0 6px 20px -10px rgba(42, 36, 31, 0.05);
+      --aura-glow: radial-gradient(circle, rgba(76, 124, 89, 0.16) 0%, rgba(184, 113, 24, 0.08) 50%, transparent 74%);
+      --wash-top: radial-gradient(ellipse 75% 420px at 50% -140px, rgba(184, 113, 24, 0.06), transparent 72%);
     }
 
     [data-theme="obsidian"] {
       color-scheme: dark;
-      --bg-primary: #060606;
-      --bg-secondary: #141414;
-      --bg-card: #111111;
-      --bg-card-solid: #111111;
-      --border-subtle: #242424;
-      --border-strong: #383838;
-      --text-primary: #FAFAFA;
-      --text-secondary: #A3A3A3;
-      --accent: #EAB308;
-      --accent-2: #2DD4BF;
-      --accent-soft: rgba(234, 179, 8, 0.15);
-      --on-accent: #060606;
-      --vermilion: #E05A47;
-      --shadow-card: inset 0 1px 0 rgba(255,255,255,0.03);
-      --shadow-lifted: 0 8px 24px rgba(0,0,0,0.7);
-      --surface-pill: #1A1A1A;
+      --bg-primary: #0b0a09;
+      --bg-secondary: #161311;
+      --bg-card: #12100e;
+      --bg-card-hover: #181512;
+      --bg-elevated: #1b1814;
+      --bg-input: #0e0c0b;
+      --border-subtle: rgba(242, 236, 227, 0.08);
+      --border-strong: rgba(242, 236, 227, 0.15);
+      --text-primary: #f2ece3;
+      --text-secondary: #9a8d7e;
+      --text-tertiary: #6e6357;
+      --accent: #d48a29;
+      --accent-hover: #df9638;
+      --accent-soft: rgba(212, 138, 41, 0.13);
+      --accent-border: rgba(212, 138, 41, 0.34);
+      --accent-text: #e2a452;
+      --accent-2: #6b9e78;
+      --accent-2-soft: rgba(107, 158, 120, 0.13);
+      --accent-2-border: rgba(107, 158, 120, 0.34);
+      --accent-2-text: #86b692;
+      --on-accent: #0b0a09;
+      --danger: #c46e5d;
+      --danger-soft: rgba(196, 110, 93, 0.14);
+      --danger-border: rgba(196, 110, 93, 0.34);
+      --header-bg: rgba(11, 10, 9, 0.92);
+      --scrim: rgba(0, 0, 0, 0.80);
+      --disc-bg: radial-gradient(circle at 38% 32%, #1d1915 0%, #12100e 70%, #0b0a09 100%);
+      --disc-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(242, 236, 227, 0.05);
+      --card-shadow: inset 0 1px 0 rgba(242, 236, 227, 0.03);
+      --aura-glow: radial-gradient(circle, rgba(107, 158, 120, 0.16) 0%, rgba(212, 138, 41, 0.08) 50%, transparent 74%);
+      --wash-top: radial-gradient(ellipse 75% 420px at 50% -140px, rgba(212, 138, 41, 0.045), transparent 72%);
     }
 
     * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-primary);
+      background-image: var(--wash-top);
+      background-repeat: no-repeat;
       color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 180ms ease, color 180ms ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 220ms ease, color 220ms ease;
     }
 
-    h1, h2 {
-      font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -0.01em;
-      font-weight: 400 !important;
+    h1, h2, .font-display {
+      font-family: 'Newsreader', Georgia, serif;
+      letter-spacing: -0.015em;
+      font-weight: 500;
     }
-    h1 { font-size: clamp(1.75rem, 2.6vw, 2.35rem); line-height: 1.12; }
+    h1 {
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+      line-height: 1.15;
+    }
 
     .font-devanagari {
-      font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
-      line-height: 1.7;
+      font-family: 'Tiro Devanagari Sanskrit', 'Newsreader', serif;
+      line-height: 1.85 !important;
+      letter-spacing: 0.01em;
     }
 
-    /* Editorial Tactile Surface (replaces generic AI glassmorphism) */
+    .font-mono, .tabular-nums {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::selection {
+      background-color: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* Sticky Sanctuary Header */
+    .sanctuary-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Calm Hairline Sanctuary Card */
     .glass-card {
-      background: var(--bg-card);
+      background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
-      transition: border-color 160ms ease, box-shadow 160ms ease;
+      box-shadow: var(--card-shadow);
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
     }
 
-    /* Override dark-only Tailwind translucent utilities cleanly for Parchment Light theme */
-    [data-theme="parchment"] .bg-white\/5 { background-color: var(--bg-secondary) !important; }
-    [data-theme="parchment"] .hover\:bg-white\/10:hover,
-    [data-theme="parchment"] .hover\:bg-white\/15:hover { background-color: #E8DFD1 !important; }
-    [data-theme="parchment"] .border-white\/10,
-    [data-theme="parchment"] .border-white\/15,
-    [data-theme="parchment"] .border-white\/20 { border-color: var(--border-subtle) !important; }
-    [data-theme="parchment"] .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-subtle) !important; }
-    [data-theme="parchment"] .text-amber-100,
-    [data-theme="parchment"] .text-amber-200 { color: #78350F !important; }
-    [data-theme="parchment"] .text-amber-300 { color: #B45309 !important; }
-    [data-theme="parchment"] .text-teal-200,
-    [data-theme="parchment"] .text-teal-300 { color: #0F766E !important; }
-    [data-theme="parchment"] .text-violet-200,
-    [data-theme="parchment"] .text-violet-300 { color: #5B21B6 !important; }
-    [data-theme="parchment"] .text-rose-200,
-    [data-theme="parchment"] .text-rose-300,
-    [data-theme="parchment"] .text-rose-400 { color: #9F1239 !important; }
-    [data-theme="parchment"] .text-white\/80,
-    [data-theme="parchment"] .text-white\/90 { color: var(--text-primary) !important; }
-    [data-theme="parchment"] .bg-black\/30 { background-color: #EDE6DA !important; }
-    [data-theme="parchment"] #breathCircle {
-      background: radial-gradient(circle at 35% 30%, #FFFDF9, #EFE6D8) !important;
-      border-color: var(--accent-2) !important;
+    .pillar-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
     }
-    [data-theme="parchment"] #japTapBtn,
-    [data-theme="parchment"] #repTapBtn {
-      background: radial-gradient(circle at 35% 30%, #FFFFFF, #F3ECE0) !important;
-      box-shadow: 0 8px 28px -6px rgba(28, 25, 23, 0.14) !important;
+    .pillar-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
+    .pillar-card-saffron:hover { border-color: var(--accent-border); }
+    .pillar-card-sage:hover { border-color: var(--accent-2-border); }
 
-        /* Handcrafted Dark Mode polish (Sandhya & Obsidian) */
-    [data-theme="sandhya"] input, [data-theme="sandhya"] select,
-    [data-theme="obsidian"] input, [data-theme="obsidian"] select {
-      background-color: var(--bg-secondary) !important;
-      color: var(--text-primary) !important;
-      border-color: var(--border-strong) !important;
+    /* Semantic Surface & Border Helpers */
+    .surface-muted {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
     }
-    [data-theme="sandhya"] #breathCircle,
-    [data-theme="obsidian"] #breathCircle {
-      background: radial-gradient(circle at 35% 30%, #24201B, #14110E) !important;
-      border-color: var(--accent-2) !important;
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
     }
-    [data-theme="sandhya"] #japTapBtn, [data-theme="sandhya"] #repTapBtn,
-    [data-theme="obsidian"] #japTapBtn, [data-theme="obsidian"] #repTapBtn {
-      background: radial-gradient(circle at 35% 30%, #26211B, #14110E) !important;
-      border-color: var(--accent) !important;
+    .surface-well {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
     }
+    .hairline-b { border-bottom: 1px solid var(--border-subtle); }
+    .hairline-t { border-top: 1px solid var(--border-subtle); }
+    .border-hairline { border-color: var(--border-subtle) !important; }
+    .border-hairline-strong { border-color: var(--border-strong) !important; }
+    .divide-hairline > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-subtle) !important; }
+
+    /* Semantic Accent Helpers (Saffron-Gold & Muted Sage & Muted Terracotta) */
     .accent-btn {
       background-color: var(--accent);
       color: var(--on-accent);
       font-weight: 600;
       border: 1px solid transparent;
+      transition: background-color 160ms ease, transform 120ms ease;
     }
-    .accent-btn:hover { filter: brightness(0.94); }
+    .accent-btn:hover { background-color: var(--accent-hover); }
+    .accent-btn:active { transform: scale(0.985); }
 
+    .ghost-btn {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .ghost-btn:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .sage-chip {
+      background-color: var(--accent-2-soft);
+      color: var(--accent-2-text);
+      border: 1px solid var(--accent-2-border);
+    }
+    .sage-btn {
+      background-color: var(--accent-2-soft);
+      color: var(--accent-2-text);
+      border: 1px solid var(--accent-2-border);
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .sage-btn:hover {
+      background-color: var(--accent-2);
+      color: var(--on-accent);
+      border-color: var(--accent-2);
+    }
+
+    .saffron-chip {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+    .saffron-btn {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .saffron-btn:hover {
+      background-color: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+
+    .terra-btn {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .terra-btn:hover {
+      background-color: var(--danger);
+      color: var(--on-accent);
+    }
+
+    .text-saffron { color: var(--accent-text); }
+    .text-sage { color: var(--accent-2-text); }
+    .text-terra { color: var(--danger); }
+    .text-ink { color: var(--text-primary); }
+    .text-muted { color: var(--text-secondary); }
+    .text-faint { color: var(--text-tertiary); }
+
+    .hover-saffron:hover {
+      background-color: var(--accent-soft) !important;
+      border-color: var(--accent-border) !important;
+    }
+    .hover-sage:hover {
+      background-color: var(--accent-2-soft) !important;
+      border-color: var(--accent-2-border) !important;
+    }
+
+    /* Unified Form Controls */
+    input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
+    select,
+    textarea {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    input:not([type="checkbox"]):not([type="range"]):not([type="file"]):focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--text-tertiary);
+    }
+    input[type="checkbox"],
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    /* Navigation Pills & Sub-tabs */
+    .nav-btn {
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
     .nav-pill-active {
       background-color: var(--bg-card);
-      color: var(--accent);
+      color: var(--accent-text) !important;
       border: 1px solid var(--border-strong);
-      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
     }
 
     .subtab-active {
-      background-color: var(--accent);
+      background-color: var(--accent) !important;
       color: var(--on-accent) !important;
+      border-color: transparent !important;
       font-weight: 600;
     }
 
-    /* Editorial Vermilion Top Rule on Primary Hero */
+    /* Calm Editorial Hero Accent Line */
     .editorial-hero {
-      border-top: 3px solid var(--vermilion);
+      border-top: 2px solid var(--accent);
     }
 
-    /* Breath Mandala Animations */
-    .mandala-ring { transition: transform 0.3s ease-out; }
+    /* Breath Mandala Sanctuary Disc */
+    .mandala-ring { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    #breathAura {
+      background: var(--aura-glow);
+    }
+    #breathCircle {
+      background: var(--disc-bg);
+      border: 1.5px solid var(--accent-2-border);
+      box-shadow: var(--disc-shadow);
+    }
+
+    /* Tactile Medallions (Naam Jap & Workout Rep Counter) */
+    #japTapBtn, #repTapBtn {
+      background: var(--disc-bg);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: var(--disc-shadow);
+    }
+    #japTapBtn:hover, #repTapBtn:hover {
+      border-color: var(--accent);
+    }
+    #repTapBtn {
+      border-color: var(--accent-2-border);
+    }
+    #repTapBtn:hover {
+      border-color: var(--accent-2);
+    }
 
     /* 108-Bead Mala Progression */
+    .mala-track { stroke: var(--border-subtle); }
     .mala-bead {
       fill: var(--border-strong);
-      transition: fill 180ms ease, r 180ms ease;
+      transition: fill 180ms ease;
       transform-box: fill-box;
       transform-origin: center;
     }
     .mala-bead.bead-done { fill: var(--accent); }
     .mala-bead.bead-active {
       fill: var(--accent-2);
-      animation: beadPulse 1.1s ease-in-out infinite;
+      animation: beadPulse 1.2s ease-in-out infinite;
     }
     @keyframes beadPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.65); }
+      50% { transform: scale(1.6); }
+    }
+
+    /* Chakra SVG Silhouette */
+    .chakra-silhouette {
+      fill: var(--bg-secondary);
+      stroke: var(--border-strong);
+      stroke-width: 1.25;
+    }
+    .chakra-spine {
+      stroke: var(--border-strong);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+
+    /* Progress Bar Gradient (Saffron-Gold -> Muted Sage) */
+    .sanctuary-progress {
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+    }
+
+    /* Modal Scrim */
+    .modal-scrim {
+      background-color: var(--scrim);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.95); opacity: 1; }
-      100% { transform: translateY(-48px) scale(1.06); opacity: 0; }
+      0% { transform: translateY(0) scale(0.96); opacity: 1; }
+      100% { transform: translateY(-46px) scale(1.04); opacity: 0; }
     }
-    .float-mantra { animation: floatUp 0.9s ease-out forwards; }
+    .float-mantra { animation: floatUp 0.95s ease-out forwards; }
 
+    /* Calm Hairline Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-400/30">
+<body class="antialiased">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 backdrop-blur-xl bg-[color:var(--bg-primary)]/85">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+  <header class="sanctuary-header sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
-      <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left group shrink-0">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center accent-btn shadow-lg shadow-amber-500/20">
-          <span class="font-devanagari text-lg font-bold leading-none">ॐ</span>
+      <button id="brandHomeBtn" class="flex items-center gap-3 text-left group shrink-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center accent-btn">
+          <span class="font-devanagari text-base font-normal leading-none" style="line-height:1!important;">ॐ</span>
         </div>
         <div class="hidden sm:block">
-          <div class="text-sm font-bold tracking-tight leading-tight">Sadhana Studio</div>
-          <div class="text-[11px] text-[color:var(--text-secondary)]">Unified Vedic Wellness</div>
+          <div class="font-display text-base font-medium tracking-tight leading-none text-ink">Sadhana Studio</div>
+          <div class="text-[11px] text-muted mt-0.5">Ashram Wellness Sanctuary</div>
         </div>
       </button>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10" aria-label="Main navigation">
-        <button data-nav="dashboard" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Hub
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 surface-muted p-1 rounded-xl" aria-label="Main navigation">
+        <button data-nav="dashboard" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Hub
         </button>
-        <button data-nav="pranayam" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+        <button data-nav="pranayam" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
           <i data-lucide="wind" class="w-3.5 h-3.5"></i> Pranayam
         </button>
-        <button data-nav="naamjap" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Naam Jap
+        <button data-nav="naamjap" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
+          <i data-lucide="circle-dot" class="w-3.5 h-3.5"></i> Naam Jap
         </button>
-        <button data-nav="sanskrit" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+        <button data-nav="sanskrit" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
           <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Sanskrit
         </button>
-        <button data-nav="workout" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="flame" class="w-3.5 h-3.5"></i> Workout
+        <button data-nav="workout" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
+          <i data-lucide="sun-medium" class="w-3.5 h-3.5"></i> Workout
         </button>
       </nav>
 
-      <!-- Global Actions -->
+      <!-- Global Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="startTourBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-1.5 transition" title="Interactive Guided Tour">
-          <i data-lucide="compass" class="w-3.5 h-3.5 text-[color:var(--accent-2)]"></i>
+        <button id="startTourBtn" class="ghost-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5" title="Interactive Guided Tour">
+          <i data-lucide="compass" class="w-3.5 h-3.5 text-sage"></i>
           <span class="hidden sm:inline">Tour</span>
         </button>
-        <button id="openAudioBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-1.5 transition" title="Soundscape & Voice Settings">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i>
+        <button id="openAudioBtn" class="ghost-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5" title="Soundscape &amp; Voice Settings">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-saffron"></i>
           <span class="hidden lg:inline">Soundscape</span>
         </button>
-        <button id="themeCycleBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-1.5 transition" title="Toggle Dark Mode (Parchment Light / Sandhya Dark / Obsidian AMOLED)">
-          <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i>
-          <span id="themeLabel">Dark Mode</span>
+        <button id="themeCycleBtn" class="ghost-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5" title="Switch Theme (Sandhya Dark / Parchment Light / Obsidian)">
+          <i id="themeIcon" data-lucide="sun" class="w-3.5 h-3.5 text-saffron"></i>
+          <span id="themeLabel">Parchment</span>
         </button>
-        <button id="muteMasterBtn" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition" title="Toggle Audio">
+        <button id="muteMasterBtn" class="ghost-btn p-2 rounded-lg" title="Toggle Audio" aria-label="Toggle audio">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Bottom-Style Strip inside Header for Narrow Viewports -->
-    <div class="md:hidden border-t border-white/10 px-2 py-1.5 flex items-center justify-between gap-1 overflow-x-auto">
-      <button data-nav="dashboard" class="nav-btn flex-1 min-w-[60px] py-1.5 px-2 rounded-lg text-[11px] font-semibold text-center">Hub</button>
-      <button data-nav="pranayam" class="nav-btn flex-1 min-w-[74px] py-1.5 px-2 rounded-lg text-[11px] font-semibold text-center">Pranayam</button>
-      <button data-nav="naamjap" class="nav-btn flex-1 min-w-[72px] py-1.5 px-2 rounded-lg text-[11px] font-semibold text-center">Naam Jap</button>
-      <button data-nav="sanskrit" class="nav-btn flex-1 min-w-[68px] py-1.5 px-2 rounded-lg text-[11px] font-semibold text-center">Sanskrit</button>
-      <button data-nav="workout" class="nav-btn flex-1 min-w-[68px] py-1.5 px-2 rounded-lg text-[11px] font-semibold text-center">Workout</button>
+    <!-- Mobile Navigation Strip -->
+    <div class="md:hidden hairline-t px-3 py-1.5 flex items-center justify-between gap-1 overflow-x-auto">
+      <button data-nav="dashboard" class="nav-btn flex-1 min-w-[58px] py-1.5 px-2 rounded-lg text-[11px] font-medium text-center">Hub</button>
+      <button data-nav="pranayam" class="nav-btn flex-1 min-w-[72px] py-1.5 px-2 rounded-lg text-[11px] font-medium text-center">Pranayam</button>
+      <button data-nav="naamjap" class="nav-btn flex-1 min-w-[70px] py-1.5 px-2 rounded-lg text-[11px] font-medium text-center">Naam Jap</button>
+      <button data-nav="sanskrit" class="nav-btn flex-1 min-w-[66px] py-1.5 px-2 rounded-lg text-[11px] font-medium text-center">Sanskrit</button>
+      <button data-nav="workout" class="nav-btn flex-1 min-w-[66px] py-1.5 px-2 rounded-lg text-[11px] font-medium text-center">Workout</button>
     </div>
   </header>
 
   <!-- Main Content Container -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 pb-20 space-y-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-24 space-y-8">
 
     <!-- ==================== 1. DASHBOARD HUB ==================== -->
-    <section id="view-dashboard" class="app-view space-y-6">
-      <!-- Hero Banner -->
-      <div class="glass-card editorial-hero rounded-2xl p-5 sm:p-7 relative overflow-hidden">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-[color:var(--accent)]">
+    <section id="view-dashboard" class="app-view space-y-8">
+      <!-- Serene Sanctuary Hero -->
+      <div class="glass-card editorial-hero rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-3 max-w-xl">
+            <div class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-saffron">
               <i data-lucide="sun" class="w-3.5 h-3.5"></i>
               <span id="greetingBadge">Namaste • Daily Sadhana</span>
             </div>
-            <h1 id="heroGreeting" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Align Breath, Mantra, Wisdom &amp; Strength</h1>
-            <p class="text-sm text-[color:var(--text-secondary)]">Your unified sanctuary for Pranayam &amp; Chakra Reiki, 108-Bead Naam Jap, Sanskrit Shloka mastery, and Surya Namaskar &amp; Workout tracking.</p>
+            <h1 id="heroGreeting" class="text-ink">Align Breath, Mantra, Wisdom &amp; Strength</h1>
+            <p class="text-sm text-muted leading-relaxed">A quiet, unified practice space for breathwork and chakra balance, 108-bead chanting, classical Sanskrit study, and mindful daily movement.</p>
           </div>
+
           <div class="flex flex-wrap items-center gap-3">
-            <div class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-center min-w-[100px]">
-              <div class="text-xs text-[color:var(--text-secondary)]">Daily Streak</div>
-              <div id="dashStreak" class="text-2xl font-extrabold text-[color:var(--accent)]">0d</div>
+            <div class="surface-muted rounded-xl px-4 py-3 min-w-[104px]">
+              <div class="text-[11px] text-muted">Daily Streak</div>
+              <div id="dashStreak" class="font-mono text-2xl font-medium text-saffron mt-0.5">0d</div>
             </div>
-            <div class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-center min-w-[110px]">
-              <div class="text-xs text-[color:var(--text-secondary)]">Sadhana Score</div>
-              <div id="dashScore" class="text-2xl font-extrabold text-[color:var(--accent-2)]">0%</div>
+            <div class="surface-muted rounded-xl px-4 py-3 min-w-[116px]">
+              <div class="text-[11px] text-muted">Sadhana Score</div>
+              <div id="dashScore" class="font-mono text-2xl font-medium text-sage mt-0.5">0%</div>
             </div>
-            <button id="dashExportBtn" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold flex items-center gap-1.5 transition">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export
-            </button>
-            <label class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
-              <input id="dashImportInput" type="file" accept=".json" class="hidden" />
-            </label>
+            <div class="flex items-center gap-2 pl-1">
+              <button id="dashExportBtn" class="ghost-btn px-3 py-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-muted"></i> Export
+              </button>
+              <label class="ghost-btn px-3 py-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-muted"></i> Import
+                <input id="dashImportInput" type="file" accept=".json" class="hidden" />
+              </label>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Pillar Quick-Launch Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-teal-400/50 transition">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-10 h-10 rounded-xl bg-teal-400/15 text-teal-300 flex items-center justify-center"><i data-lucide="wind" class="w-5 h-5"></i></span>
-              <span id="dashPranayamBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-400/10 text-teal-300">0 min today</span>
-            </div>
-            <h2 class="text-base font-bold">Pranayam &amp; Reiki</h2>
-            <p class="text-xs text-[color:var(--text-secondary)] mt-1">Anulom Vilom, Box, 4-7-8, Kapalbhati, Bhramari, CO2 Trainer &amp; 7 Chakras.</p>
-          </div>
-          <button data-goto="pranayam" class="goto-btn w-full py-2 rounded-xl bg-teal-400/15 hover:bg-teal-400/25 text-teal-200 text-xs font-semibold transition">Open Breath Studio &rarr;</button>
+      <!-- Calm 2x2 Sanctuary Pillar Grid -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-0.5">
+          <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Four Pillars of Practice</span>
+          <span class="text-xs text-faint">Choose a sanctuary to begin</span>
         </div>
-
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-amber-400/50 transition">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
-              <span id="dashJapBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300">0 japs today</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Pillar 01: Pranayam & Reiki -->
+          <div class="pillar-card pillar-card-sage rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl sage-chip flex items-center justify-center shrink-0">
+                    <i data-lucide="wind" class="w-5 h-5"></i>
+                  </span>
+                  <span class="font-mono text-[11px] text-faint tracking-wider">01</span>
+                </div>
+                <span id="dashPranayamBadge" class="text-[11px] font-medium font-mono px-2.5 py-1 rounded-full sage-chip">0 min today</span>
+              </div>
+              <div>
+                <h2 class="text-xl text-ink">Pranayam &amp; 7-Chakra Reiki</h2>
+                <p class="text-sm text-muted mt-1.5 leading-relaxed">Anulom Vilom, Box, 4-7-8, Kapalbhati, Bhramari, CO2 retention trainer, custom ratios, and guided 7-chakra healing tones.</p>
+              </div>
             </div>
-            <h2 class="text-base font-bold">Naam Jap Studio</h2>
-            <p class="text-xs text-[color:var(--text-secondary)] mt-1">108-bead Rudraksha Mala, manual &amp; auto-jap timers, temple bell &amp; goals.</p>
-          </div>
-          <button data-goto="naamjap" class="goto-btn w-full py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 text-xs font-semibold transition">Start Naam Jap &rarr;</button>
-        </div>
-
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-violet-400/50 transition">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-10 h-10 rounded-xl bg-violet-400/15 text-violet-300 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5"></i></span>
-              <span id="dashSanskritBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-400/10 text-violet-300">0 studied</span>
+            <div class="pt-4 hairline-t flex items-center justify-between">
+              <span class="text-[11px] text-faint">Breathwork &bull; Frequency &bull; Stillness</span>
+              <button data-goto="pranayam" class="goto-btn text-xs font-medium text-sage hover:underline underline-offset-4 transition">Enter Studio &rarr;</button>
             </div>
-            <h2 class="text-base font-bold">Sanskrit Studio</h2>
-            <p class="text-xs text-[color:var(--text-secondary)] mt-1">Bhagavad Gita &amp; Subhashitas, Padaccheda breakdown, Varnamala &amp; Quiz.</p>
           </div>
-          <button data-goto="sanskrit" class="goto-btn w-full py-2 rounded-xl bg-violet-400/15 hover:bg-violet-400/25 text-violet-200 text-xs font-semibold transition">Explore Sanskrit &rarr;</button>
-        </div>
 
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-rose-400/50 transition">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-300 flex items-center justify-center"><i data-lucide="flame" class="w-5 h-5"></i></span>
-              <span id="dashWorkoutBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-400/10 text-rose-300">0 reps today</span>
+          <!-- Pillar 02: Naam Jap -->
+          <div class="pillar-card pillar-card-saffron rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl saffron-chip flex items-center justify-center shrink-0">
+                    <i data-lucide="circle-dot" class="w-5 h-5"></i>
+                  </span>
+                  <span class="font-mono text-[11px] text-faint tracking-wider">02</span>
+                </div>
+                <span id="dashJapBadge" class="text-[11px] font-medium font-mono px-2.5 py-1 rounded-full saffron-chip">0 japs today</span>
+              </div>
+              <div>
+                <h2 class="text-xl text-ink">108-Bead Naam Jap</h2>
+                <p class="text-sm text-muted mt-1.5 leading-relaxed">Tactile Rudraksha mala ring with manual or auto-jap timers, soft wooden bead clicks, Sankalpa goals, and temple bells every 108.</p>
+              </div>
             </div>
-            <h2 class="text-base font-bold">Workout &amp; Surya Namaskar</h2>
-            <p class="text-xs text-[color:var(--text-secondary)] mt-1">Smart rep counter, 12-pose Surya Namaskar mantras, HIIT/Tabata &amp; routines.</p>
+            <div class="pt-4 hairline-t flex items-center justify-between">
+              <span class="text-[11px] text-faint">Mantra &bull; Mala &bull; Sankalpa</span>
+              <button data-goto="naamjap" class="goto-btn text-xs font-medium text-saffron hover:underline underline-offset-4 transition">Begin Chanting &rarr;</button>
+            </div>
           </div>
-          <button data-goto="workout" class="goto-btn w-full py-2 rounded-xl bg-rose-400/15 hover:bg-rose-400/25 text-rose-200 text-xs font-semibold transition">Start Training &rarr;</button>
+
+          <!-- Pillar 03: Sanskrit Studio -->
+          <div class="pillar-card pillar-card-saffron rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl saffron-chip flex items-center justify-center shrink-0">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                  </span>
+                  <span class="font-mono text-[11px] text-faint tracking-wider">03</span>
+                </div>
+                <span id="dashSanskritBadge" class="text-[11px] font-medium font-mono px-2.5 py-1 rounded-full saffron-chip">0 studied</span>
+              </div>
+              <div>
+                <h2 class="text-xl text-ink">Sanskrit &amp; Shloka Studio</h2>
+                <p class="text-sm text-muted mt-1.5 leading-relaxed">Bhagavad Gita verses, Vedic mantras, and Subhashitas with Padaccheda breakdown, Devanagari Varnamala, Sandhi rules, and quiz.</p>
+              </div>
+            </div>
+            <div class="pt-4 hairline-t flex items-center justify-between">
+              <span class="text-[11px] text-faint">Verses &bull; Varnamala &bull; Sandhi</span>
+              <button data-goto="sanskrit" class="goto-btn text-xs font-medium text-saffron hover:underline underline-offset-4 transition">Open Vault &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Pillar 04: Workout & Surya Namaskar -->
+          <div class="pillar-card pillar-card-sage rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl sage-chip flex items-center justify-center shrink-0">
+                    <i data-lucide="sun-medium" class="w-5 h-5"></i>
+                  </span>
+                  <span class="font-mono text-[11px] text-faint tracking-wider">04</span>
+                </div>
+                <span id="dashWorkoutBadge" class="text-[11px] font-medium font-mono px-2.5 py-1 rounded-full sage-chip">0 reps today</span>
+              </div>
+              <div>
+                <h2 class="text-xl text-ink">Workout &amp; Surya Namaskar</h2>
+                <p class="text-sm text-muted mt-1.5 leading-relaxed">Hands-free voice rep counter, 12-pose Surya Namaskar with Sun Mantras, HIIT/Tabata interval timer, and structured bodyweight routines.</p>
+              </div>
+            </div>
+            <div class="pt-4 hairline-t flex items-center justify-between">
+              <span class="text-[11px] text-faint">12 Poses &bull; Voice Reps &bull; HIIT</span>
+              <button data-goto="workout" class="goto-btn text-xs font-medium text-sage hover:underline underline-offset-4 transition">Start Training &rarr;</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Daily Shloka + Analytics Chart -->
+      <!-- Daily Shloka + 7-Day Activity Chart -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Shloka of the Day -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-[color:var(--accent)]">Shloka of the Day</span>
-              <button id="dashSpeakShlokaBtn" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs flex items-center gap-1.5 transition">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[color:var(--accent-2)]"></i> Listen
+              <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-saffron">Shloka of the Day</span>
+              <button id="dashSpeakShlokaBtn" class="ghost-btn px-2.5 py-1 rounded-lg text-xs flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage"></i> Listen
               </button>
             </div>
-            <div id="dashShlokaDeva" class="font-devanagari text-lg sm:text-xl font-semibold leading-relaxed text-amber-100"></div>
-            <div id="dashShlokaIast" class="text-xs italic text-[color:var(--text-secondary)]"></div>
-            <p id="dashShlokaMeaning" class="text-sm leading-relaxed"></p>
+            <div id="dashShlokaDeva" class="font-devanagari text-lg sm:text-xl text-ink whitespace-pre-line"></div>
+            <div id="dashShlokaIast" class="text-xs italic text-muted leading-relaxed"></div>
+            <p id="dashShlokaMeaning" class="text-sm text-ink leading-relaxed"></p>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-[color:var(--text-secondary)]">
-            <span id="dashShlokaSource"></span>
-            <button id="dashNextShlokaBtn" class="text-[color:var(--accent)] hover:underline font-medium">Next Verse &rarr;</button>
+          <div class="flex items-center justify-between pt-4 hairline-t text-xs text-muted">
+            <span id="dashShlokaSource" class="font-medium"></span>
+            <button id="dashNextShlokaBtn" class="text-saffron hover:underline underline-offset-4 font-medium">Next Verse &rarr;</button>
           </div>
         </div>
 
         <!-- 7-Day Activity Chart -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <h3 class="text-sm font-bold">7-Day Unified Sadhana Activity</h3>
-              <p class="text-xs text-[color:var(--text-secondary)]">Combined sessions logged across Pranayam, Naam Jap, Sanskrit &amp; Workout</p>
+              <h3 class="font-display text-lg text-ink">7-Day Practice Rhythm</h3>
+              <p class="text-xs text-muted mt-0.5">Sessions logged across Pranayam, Naam Jap, Sanskrit &amp; Workout</p>
             </div>
-            <span id="dashTotalSessions" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/5 border border-white/10">0 sessions</span>
+            <span id="dashTotalSessions" class="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full surface-muted text-muted">0 sessions</span>
           </div>
           <div class="relative h-64 w-full">
             <canvas id="sadhanaChart"></canvas>
@@ -397,12 +674,14 @@
       </div>
 
       <!-- Recent Unified History -->
-      <div class="glass-card rounded-2xl p-5 space-y-3">
+      <div class="glass-card rounded-2xl p-6 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="history" class="w-4 h-4 text-[color:var(--accent)]"></i> Recent Practice Log</h3>
-          <button id="clearHistoryBtn" class="text-xs text-rose-400 hover:text-rose-300 transition">Clear Log</button>
+          <h3 class="font-display text-lg text-ink flex items-center gap-2">
+            <i data-lucide="history" class="w-4 h-4 text-saffron"></i> Recent Practice Log
+          </h3>
+          <button id="clearHistoryBtn" class="text-xs text-terra hover:underline underline-offset-4 transition">Clear Log</button>
         </div>
-        <div id="dashHistoryList" class="divide-y divide-white/10 text-sm"></div>
+        <div id="dashHistoryList" class="divide-y divide-hairline text-sm"></div>
       </div>
     </section>
 
@@ -410,10 +689,10 @@
     <section id="view-pranayam" class="app-view hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold">Pranayam &amp; Chakra Reiki Studio</h1>
+          <h1 class="text-xl sm:text-2xl font-semibold">Pranayam &amp; Chakra Reiki Studio</h1>
           <p class="text-xs text-[color:var(--text-secondary)]">Guided breathwork protocols, CO2 retention trainer, routine builder &amp; 7-chakra healing</p>
         </div>
-        <div class="flex flex-wrap gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div class="flex flex-wrap gap-1.5 bg-[color:var(--bg-secondary)] p-1 rounded-xl border border-[color:var(--border-subtle)]">
           <button data-psub="protocols" class="psub-btn px-3 py-1.5 rounded-lg text-xs transition">Guided Breath</button>
           <button data-psub="custom" class="psub-btn px-3 py-1.5 rounded-lg text-xs transition">Custom &amp; Routines</button>
           <button data-psub="hold" class="psub-btn px-3 py-1.5 rounded-lg text-xs transition">CO2 Breath Hold</button>
@@ -429,7 +708,7 @@
         </div>
 
         <!-- Interactive Breath Mandala Stage -->
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col items-center justify-between gap-6">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col items-center justify-between gap-6">
           <div class="w-full flex flex-wrap items-center justify-between gap-2">
             <div>
               <div id="activeProtoTitle" class="text-lg font-bold">Anulom Vilom</div>
@@ -437,12 +716,12 @@
             </div>
             <div class="flex items-center gap-2 text-xs">
               <label class="text-[color:var(--text-secondary)]">Rounds:</label>
-              <input id="protoRoundsInput" type="number" min="1" max="30" value="6" class="w-16 px-2 py-1 rounded-lg bg-white/5 border border-white/15 text-center font-semibold" />
+              <input id="protoRoundsInput" type="number" min="1" max="30" value="6" class="w-16 px-2 py-1 rounded-lg bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-center font-semibold" />
             </div>
           </div>
 
           <!-- Nostril Indicator (visible for Anulom Vilom) -->
-          <div id="nostrilBar" class="flex items-center gap-4 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs">
+          <div id="nostrilBar" class="flex items-center gap-4 px-4 py-2 rounded-full bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-xs">
             <span id="nostrilLeft" class="px-2.5 py-1 rounded-full transition">Left (Ida)</span>
             <span class="text-[color:var(--text-secondary)]">&bull;</span>
             <span id="nostrilRight" class="px-2.5 py-1 rounded-full transition">Right (Pingala)</span>
@@ -450,10 +729,10 @@
 
           <!-- Animated Sacred Mandala -->
           <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
-            <div id="breathAura" class="mandala-ring absolute inset-4 rounded-full bg-teal-400/15 blur-2xl"></div>
-            <div id="breathCircle" class="mandala-ring relative w-44 h-44 sm:w-48 sm:h-48 rounded-full border-2 border-teal-400/70 bg-gradient-to-br from-teal-500/25 via-slate-900/80 to-amber-500/20 flex flex-col items-center justify-center text-center shadow-2xl">
-              <div id="breathPhaseLabel" class="text-xs uppercase tracking-widest font-semibold text-teal-300">Ready</div>
-              <div id="breathCountdown" class="text-4xl sm:text-5xl font-extrabold tabular-nums mt-1">00</div>
+            <div id="breathAura" class="mandala-ring absolute inset-1 rounded-full"></div>
+            <div id="breathCircle" class="mandala-ring relative w-44 h-44 sm:w-48 sm:h-48 rounded-full flex flex-col items-center justify-center text-center">
+              <div id="breathPhaseLabel" class="text-xs uppercase tracking-widest font-semibold text-sage">Ready</div>
+              <div id="breathCountdown" class="text-4xl sm:text-5xl font-semibold tabular-nums mt-1">00</div>
               <div id="breathRoundInfo" class="text-[11px] text-[color:var(--text-secondary)] mt-1">Round 0 / 6</div>
             </div>
           </div>
@@ -465,22 +744,22 @@
               <button id="breathStartBtn" class="accent-btn px-6 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
                 <i data-lucide="play" class="w-4 h-4"></i> Start Session
               </button>
-              <button id="breathPauseBtn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold hidden items-center gap-2 transition">
+              <button id="breathPauseBtn" class="px-4 py-2.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-sm font-semibold hidden items-center gap-2 transition">
                 <i data-lucide="pause" class="w-4 h-4"></i> Pause
               </button>
-              <button id="breathStopBtn" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-sm font-semibold hidden items-center gap-2 transition">
+              <button id="breathStopBtn" class="px-4 py-2.5 rounded-xl bg-[color:var(--danger-soft)] hover:bg-[color:var(--danger-soft)] text-terra border border-[color:var(--danger-border)] text-sm font-semibold hidden items-center gap-2 transition">
                 <i data-lucide="square" class="w-4 h-4"></i> Finish
               </button>
             </div>
             <!-- Quick Mood Check Bar -->
-            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="pt-3 border-t border-[color:var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
               <span class="text-[color:var(--text-secondary)]">Current Calmness (1–5):</span>
               <div id="moodSelector" class="flex items-center gap-1.5">
-                <button data-mood="1" class="mood-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15">1</button>
-                <button data-mood="2" class="mood-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15">2</button>
-                <button data-mood="3" class="mood-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15">3</button>
-                <button data-mood="4" class="mood-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15">4</button>
-                <button data-mood="5" class="mood-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15">5</button>
+                <button data-mood="1" class="mood-btn px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]">1</button>
+                <button data-mood="2" class="mood-btn px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]">2</button>
+                <button data-mood="3" class="mood-btn px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]">3</button>
+                <button data-mood="4" class="mood-btn px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]">4</button>
+                <button data-mood="5" class="mood-btn px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]">5</button>
               </div>
             </div>
           </div>
@@ -495,29 +774,29 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
               <label class="text-xs text-[color:var(--text-secondary)]">Inhale (s)</label>
-              <input id="custInhale" type="number" min="1" max="20" value="4" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+              <input id="custInhale" type="number" min="1" max="20" value="4" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
             </div>
             <div>
               <label class="text-xs text-[color:var(--text-secondary)]">Hold In (s)</label>
-              <input id="custHoldIn" type="number" min="0" max="20" value="4" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+              <input id="custHoldIn" type="number" min="0" max="20" value="4" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
             </div>
             <div>
               <label class="text-xs text-[color:var(--text-secondary)]">Exhale (s)</label>
-              <input id="custExhale" type="number" min="1" max="24" value="6" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+              <input id="custExhale" type="number" min="1" max="24" value="6" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
             </div>
             <div>
               <label class="text-xs text-[color:var(--text-secondary)]">Hold Out (s)</label>
-              <input id="custHoldOut" type="number" min="0" max="20" value="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+              <input id="custHoldOut" type="number" min="0" max="20" value="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="text-xs text-[color:var(--text-secondary)]">Protocol Name</label>
-              <input id="custName" type="text" value="Evening Calm 4-4-6-2" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm" />
+              <input id="custName" type="text" value="Evening Calm 4-4-6-2" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm" />
             </div>
             <div>
               <label class="text-xs text-[color:var(--text-secondary)]">Rounds</label>
-              <input id="custRounds" type="number" min="1" max="30" value="8" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+              <input id="custRounds" type="number" min="1" max="30" value="8" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
             </div>
           </div>
           <button id="launchCustomRatioBtn" class="accent-btn w-full py-2.5 rounded-xl text-sm transition">Launch Custom Protocol</button>
@@ -526,31 +805,31 @@
         <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold">Saved Sadhana Routines</h2>
-            <button id="addSampleRoutineBtn" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15">+ Save Current Ratio</button>
+            <button id="addSampleRoutineBtn" class="text-xs px-3 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">+ Save Current Ratio</button>
           </div>
           <div id="savedRoutinesList" class="space-y-2.5 text-sm"></div>
         </div>
       </div>
 
       <!-- Sub-view: Breath Hold CO2 Trainer -->
-      <div id="pview-hold" class="pview hidden glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center space-y-5">
+      <div id="pview-hold" class="pview hidden glass-card rounded-2xl p-6 max-w-2xl mx-auto text-center space-y-5">
         <div class="space-y-1">
-          <span class="text-xs font-semibold uppercase tracking-widest text-teal-300">Kumbhaka &amp; CO2 Tolerance Test</span>
-          <h2 class="text-xl font-extrabold">Breath Hold Trainer</h2>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sage">Kumbhaka &amp; CO2 Tolerance Test</span>
+          <h2 class="text-xl font-semibold">Breath Hold Trainer</h2>
           <p class="text-xs text-[color:var(--text-secondary)]">Take a calm natural exhale, press Start Hold, and stop at the first comfortable urge to breathe. Never force or strain.</p>
         </div>
         <div class="py-6">
-          <div id="holdTimerDisplay" class="text-6xl font-extrabold tabular-nums text-[color:var(--accent-2)]">00.0s</div>
+          <div id="holdTimerDisplay" class="text-6xl font-semibold tabular-nums text-[color:var(--accent-2)]">00.0s</div>
           <div id="holdBestDisplay" class="text-xs text-[color:var(--text-secondary)] mt-2">Personal Best: 0.0s</div>
         </div>
         <div class="flex items-center justify-center gap-3">
           <button id="holdToggleBtn" class="accent-btn px-7 py-3 rounded-xl text-sm transition">Start Hold</button>
-          <button id="holdResetBtn" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold">Reset</button>
+          <button id="holdResetBtn" class="px-4 py-3 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-sm font-semibold">Reset</button>
         </div>
-        <div id="holdResultCard" class="hidden text-left p-4 rounded-2xl bg-white/5 border border-teal-400/30 space-y-2">
+        <div id="holdResultCard" class="hidden text-left p-4 rounded-2xl bg-[color:var(--bg-secondary)] border border-[color:var(--accent-2-border)] space-y-2">
           <div class="flex items-center justify-between">
-            <span id="holdTierTitle" class="text-sm font-bold text-teal-300"></span>
-            <span id="holdTierRatio" class="text-xs font-mono px-2 py-0.5 rounded bg-teal-400/15 text-teal-200"></span>
+            <span id="holdTierTitle" class="text-sm font-bold text-sage"></span>
+            <span id="holdTierRatio" class="text-xs font-mono px-2 py-0.5 rounded bg-[color:var(--accent-2-soft)] text-sage"></span>
           </div>
           <p id="holdTierSummary" class="text-xs text-[color:var(--text-secondary)]"></p>
           <button id="applyHoldRatioBtn" class="text-xs font-semibold text-[color:var(--accent)] hover:underline">Apply Recommended Ratio &rarr;</button>
@@ -563,10 +842,10 @@
           <h3 class="text-sm font-bold mb-3">Interactive 7-Chakra Energy Map</h3>
           <svg viewBox="0 0 220 340" class="w-56 h-auto select-none" aria-label="7 Chakra Body Map">
             <!-- Stylized Meditating Silhouette -->
-            <path d="M110 28 C126 28 134 42 134 56 C134 68 124 78 110 78 C96 78 86 68 86 56 C86 42 94 28 110 28 Z" fill="rgba(148,163,184,0.16)" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>
-            <path d="M78 92 C92 84 128 84 142 92 L162 170 L194 245 C198 258 184 274 166 274 L54 274 C36 274 22 258 26 245 L58 170 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)" stroke-width="1.5"/>
+            <path d="M110 28 C126 28 134 42 134 56 C134 68 124 78 110 78 C96 78 86 68 86 56 C86 42 94 28 110 28 Z" class="chakra-silhouette"/>
+            <path d="M78 92 C92 84 128 84 142 92 L162 170 L194 245 C198 258 184 274 166 274 L54 274 C36 274 22 258 26 245 L58 170 Z" class="chakra-silhouette"/>
             <!-- Sushumna Spine -->
-            <line x1="110" y1="34" x2="110" y2="262" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="110" y1="34" x2="110" y2="262" class="chakra-spine"/>
             <!-- Chakra Nodes rendered via JS -->
             <g id="chakraSvgNodes"></g>
           </svg>
@@ -580,24 +859,24 @@
                 <div id="chakraTitle" class="text-lg font-bold">Heart Chakra</div>
                 <div id="chakraSanskrit" class="text-xs text-[color:var(--text-secondary)]">Anahata • 341.3 Hz</div>
               </div>
-              <button id="playChakraToneBtn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold flex items-center gap-1.5">
+              <button id="playChakraToneBtn" class="px-3.5 py-2 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold flex items-center gap-1.5">
                 <i data-lucide="music" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i> Chime Tone
               </button>
             </div>
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <div class="p-4 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] space-y-2">
               <div class="text-xs font-semibold uppercase tracking-wider text-[color:var(--accent-2)]">Hand Placement</div>
               <p id="chakraHands" class="text-sm"></p>
             </div>
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <div class="p-4 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] space-y-2">
               <div class="text-xs font-semibold uppercase tracking-wider text-[color:var(--accent)]">Healing Affirmation</div>
               <p id="chakraAffirmation" class="text-sm italic"></p>
             </div>
           </div>
 
-          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="pt-4 border-t border-[color:var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2 text-xs">
               <span>Guided Reiki Flow:</span>
-              <select id="reikiDurationSel" class="px-2.5 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] border border-white/15">
+              <select id="reikiDurationSel" class="px-2.5 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)]">
                 <option value="3">3 min (Quick Sweep)</option>
                 <option value="15" selected>15 min (Balanced)</option>
                 <option value="30">30 min (Deep)</option>
@@ -616,7 +895,7 @@
     <section id="view-naamjap" class="app-view hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold">Naam Jap &amp; 108-Bead Mala Studio</h1>
+          <h1 class="text-xl sm:text-2xl font-semibold">Naam Jap &amp; 108-Bead Mala Studio</h1>
           <p class="text-xs text-[color:var(--text-secondary)]">Tap medallion or press Spacebar • Automatic temple bell every 108 japs</p>
         </div>
         <div class="flex items-center gap-2">
@@ -627,10 +906,10 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Center Mala Counter -->
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col items-center justify-between gap-5 relative overflow-hidden">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col items-center justify-between gap-5 relative overflow-hidden">
           <!-- Mantra Selector -->
           <div class="w-full flex flex-wrap items-center justify-between gap-2">
-            <select id="mantraSelect" class="px-3 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] border border-white/15 text-xs font-semibold">
+            <select id="mantraSelect" class="px-3 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-xs font-semibold">
               <option value="Radha Radha">राधा राधा — Radha Radha</option>
               <option value="Om Namah Shivaya">ॐ नमः शिवाय — Om Namah Shivaya</option>
               <option value="Hare Krishna">हरे कृष्ण — Hare Krishna</option>
@@ -638,7 +917,7 @@
               <option value="Om Namo Bhagavate Vasudevaya">ॐ नमो भगवते वासुदेवाय</option>
               <option value="custom">Custom Mantra...</option>
             </select>
-            <input id="customMantraInput" type="text" placeholder="Enter your mantra..." class="hidden flex-1 min-w-[150px] px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs" />
+            <input id="customMantraInput" type="text" placeholder="Enter your mantra..." class="hidden flex-1 min-w-[150px] px-3 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-xs" />
             <div class="text-xs font-semibold text-[color:var(--accent)]">
               Malas: <span id="japMalasCount" class="font-bold">0</span>
             </div>
@@ -647,12 +926,12 @@
           <!-- 108-Bead Interactive SVG Ring -->
           <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center select-none">
             <svg viewBox="0 0 280 280" class="w-full h-full -rotate-90">
-              <circle cx="140" cy="140" r="118" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+              <circle cx="140" cy="140" r="118" fill="none" class="mala-track" stroke-width="9"/>
               <circle id="malaProgressArc" cx="140" cy="140" r="118" fill="none" stroke="url(#malaGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="741.4" stroke-dashoffset="741.4" class="transition-all duration-200"/>
               <defs>
                 <linearGradient id="malaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#F59E0B"/>
-                  <stop offset="100%" stop-color="#2DD4BF"/>
+                  <stop offset="0%" stop-color="#d48a29"/>
+                  <stop offset="100%" stop-color="#6b9e78"/>
                 </linearGradient>
               </defs>
               <!-- 108 bead dots generated by JS -->
@@ -663,9 +942,9 @@
             <div id="japFloatLayer" class="pointer-events-none absolute inset-0 flex items-center justify-center"></div>
 
             <!-- Tap Medallion -->
-            <button id="japTapBtn" class="touch-manipulation select-none absolute w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-amber-500/20 via-[color:var(--bg-secondary)] to-teal-500/15 border-2 border-[color:var(--accent)]/60 hover:border-[color:var(--accent)] active:scale-95 transition flex flex-col items-center justify-center shadow-2xl">
+            <button id="japTapBtn" class="touch-manipulation select-none absolute w-44 h-44 sm:w-48 sm:h-48 rounded-full active:scale-95 transition flex flex-col items-center justify-center">
               <span id="japActiveMantraLabel" class="text-[11px] font-semibold text-[color:var(--accent)] px-3 truncate max-w-[155px]">Radha Radha</span>
-              <span id="japSessionNum" class="text-5xl font-extrabold tabular-nums my-1">0</span>
+              <span id="japSessionNum" class="text-5xl font-semibold tabular-nums my-1">0</span>
               <span id="japBeadFraction" class="text-xs text-[color:var(--text-secondary)]">Bead 0 / 108</span>
             </button>
           </div>
@@ -675,8 +954,8 @@
             <button id="japAutoToggleBtn" class="accent-btn px-5 py-2.5 rounded-xl text-xs font-bold hidden items-center gap-1.5">
               <i data-lucide="play" class="w-4 h-4"></i> Start Auto-Jap
             </button>
-            <button id="japSaveSessionBtn" class="px-4 py-2.5 rounded-xl bg-teal-400/15 hover:bg-teal-400/25 text-teal-200 border border-teal-400/30 text-xs font-semibold">Log Session</button>
-            <button id="japResetSessionBtn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold">Reset Counter</button>
+            <button id="japSaveSessionBtn" class="px-4 py-2.5 rounded-xl bg-[color:var(--accent-2-soft)] hover:bg-[color:var(--accent-2-soft)] text-sage border border-[color:var(--accent-2-border)] text-xs font-semibold">Log Session</button>
+            <button id="japResetSessionBtn" class="px-4 py-2.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold">Reset Counter</button>
           </div>
         </div>
 
@@ -686,15 +965,15 @@
           <div class="grid grid-cols-3 gap-3">
             <div class="glass-card rounded-2xl p-3.5 text-center">
               <div class="text-[11px] text-[color:var(--text-secondary)]">Today</div>
-              <div id="japTodayStat" class="text-xl font-extrabold text-[color:var(--accent)] mt-0.5">0</div>
+              <div id="japTodayStat" class="text-xl font-semibold text-[color:var(--accent)] mt-0.5">0</div>
             </div>
             <div class="glass-card rounded-2xl p-3.5 text-center">
               <div class="text-[11px] text-[color:var(--text-secondary)]">Lifetime</div>
-              <div id="japLifetimeStat" class="text-xl font-extrabold text-[color:var(--accent-2)] mt-0.5">0</div>
+              <div id="japLifetimeStat" class="text-xl font-semibold text-[color:var(--accent-2)] mt-0.5">0</div>
             </div>
             <div class="glass-card rounded-2xl p-3.5 text-center">
               <div class="text-[11px] text-[color:var(--text-secondary)]">Streak</div>
-              <div id="japStreakStat" class="text-xl font-extrabold text-amber-300 mt-0.5">0d</div>
+              <div id="japStreakStat" class="text-xl font-semibold text-saffron mt-0.5">0d</div>
             </div>
           </div>
 
@@ -705,17 +984,17 @@
               <span id="japCadenceLabel" class="text-xs font-mono text-[color:var(--accent)]">Every 2s</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button data-japt="0" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">0s Rapid</button>
-              <button data-japt="1" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">1s</button>
-              <button data-japt="2" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">2s</button>
-              <button data-japt="5" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">5s</button>
-              <button data-japt="10" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">10s</button>
-              <button data-japt="30" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">30s</button>
-              <button data-japt="60" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">1m</button>
+              <button data-japt="0" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">0s Rapid</button>
+              <button data-japt="1" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">1s</button>
+              <button data-japt="2" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">2s</button>
+              <button data-japt="5" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">5s</button>
+              <button data-japt="10" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">10s</button>
+              <button data-japt="30" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">30s</button>
+              <button data-japt="60" class="japt-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">1m</button>
             </div>
             <div class="flex items-center gap-2 pt-1 text-xs">
               <span class="text-[color:var(--text-secondary)]">Custom sec:</span>
-              <input id="japCustomSec" type="number" min="0" max="3600" value="2" class="w-20 px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 font-semibold" />
+              <input id="japCustomSec" type="number" min="0" max="3600" value="2" class="w-20 px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold" />
             </div>
           </div>
 
@@ -724,18 +1003,18 @@
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold">Sankalpa Goal</h3>
               <label class="flex items-center gap-1.5 text-xs cursor-pointer">
-                <input id="japStopOnGoal" type="checkbox" checked class="accent-amber-400" />
+                <input id="japStopOnGoal" type="checkbox" checked class="" />
                 <span>Stop on Goal</span>
               </label>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button data-japg="0" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">None</button>
-              <button data-japg="108" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">108 (1 Mala)</button>
-              <button data-japg="540" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">540 (5 Malas)</button>
-              <button data-japg="1008" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/15 border border-white/10">1,008</button>
+              <button data-japg="0" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">None</button>
+              <button data-japg="108" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">108 (1 Mala)</button>
+              <button data-japg="540" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">540 (5 Malas)</button>
+              <button data-japg="1008" class="japg-btn px-2.5 py-1 rounded-lg text-xs bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]">1,008</button>
             </div>
-            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-              <div id="japGoalBar" class="h-full bg-gradient-to-r from-amber-400 to-teal-400 transition-all duration-300" style="width:0%"></div>
+            <div class="w-full h-2 rounded-full bg-[color:var(--bg-elevated)] overflow-hidden">
+              <div id="japGoalBar" class="h-full sanctuary-progress transition-all duration-300" style="width:0%"></div>
             </div>
             <div id="japGoalText" class="text-xs text-[color:var(--text-secondary)]">Target: 108 japs</div>
           </div>
@@ -747,10 +1026,10 @@
     <section id="view-sanskrit" class="app-view hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold">Sanskrit &amp; Shloka Studio</h1>
+          <h1 class="text-xl sm:text-2xl font-semibold">Sanskrit &amp; Shloka Studio</h1>
           <p class="text-xs text-[color:var(--text-secondary)]">Authentic Bhagavad Gita verses, Subhashitas with Padaccheda, Devanagari Varnamala &amp; Quiz</p>
         </div>
-        <div class="flex flex-wrap gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div class="flex flex-wrap gap-1.5 bg-[color:var(--bg-secondary)] p-1 rounded-xl border border-[color:var(--border-subtle)]">
           <button data-ssub="vault" class="ssub-btn px-3 py-1.5 rounded-lg text-xs transition">Shloka Vault</button>
           <button data-ssub="varnamala" class="ssub-btn px-3 py-1.5 rounded-lg text-xs transition">Devanagari Varnamala</button>
           <button data-ssub="quiz" class="ssub-btn px-3 py-1.5 rounded-lg text-xs transition">Flashcards &amp; Quiz</button>
@@ -761,13 +1040,13 @@
       <!-- Sub-view: Shloka Vault -->
       <div id="sview-vault" class="sview space-y-4">
         <div class="flex flex-wrap items-center gap-3">
-          <input id="shlokaSearch" type="text" placeholder="Search shlokas, Sanskrit, or meaning..." class="flex-1 min-w-[220px] px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-sm" />
+          <input id="shlokaSearch" type="text" placeholder="Search shlokas, Sanskrit, or meaning..." class="flex-1 min-w-[220px] px-4 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm" />
           <div class="flex flex-wrap gap-1.5">
-            <button data-scat="all" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10">All</button>
-            <button data-scat="gita" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10">Bhagavad Gita</button>
-            <button data-scat="mantra" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10">Vedic Mantras</button>
-            <button data-scat="wisdom" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10">Wisdom</button>
-            <button data-scat="conduct" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10">Conduct</button>
+            <button data-scat="all" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)]">All</button>
+            <button data-scat="gita" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)]">Bhagavad Gita</button>
+            <button data-scat="mantra" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)]">Vedic Mantras</button>
+            <button data-scat="wisdom" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)]">Wisdom</button>
+            <button data-scat="conduct" class="scat-btn px-3 py-1.5 rounded-lg text-xs bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)]">Conduct</button>
           </div>
         </div>
         <div id="shlokaGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -779,9 +1058,9 @@
           <div>
             <div class="text-xs uppercase tracking-wider text-[color:var(--accent)] font-semibold">Selected Phoneme</div>
             <div class="flex items-baseline gap-3 mt-1">
-              <span id="varnDetailChar" class="font-devanagari text-4xl font-bold text-amber-200">अ</span>
+              <span id="varnDetailChar" class="font-devanagari text-4xl font-bold text-ink">अ</span>
               <span id="varnDetailIast" class="text-lg font-bold">a</span>
-              <span id="varnDetailGroup" class="text-xs px-2.5 py-0.5 rounded-full bg-white/10">Swara (Short Vowel)</span>
+              <span id="varnDetailGroup" class="text-xs px-2.5 py-0.5 rounded-full bg-[color:var(--bg-elevated)]">Swara (Short Vowel)</span>
             </div>
             <div id="varnDetailTip" class="text-xs text-[color:var(--text-secondary)] mt-1">Pronounced like 'u' in 'but' or 'sun'. Click any tile below to hear it.</div>
           </div>
@@ -792,7 +1071,7 @@
 
         <div class="glass-card rounded-2xl p-5 space-y-3">
           <h3 class="text-sm font-bold text-[color:var(--accent)]">Swaras (स्वराः — Vowels)</h3>
-          <div id="varnVowelsGrid" class="grid grid-cols-4 sm:grid-cols-7 md:grid-cols-13 gap-2"></div>
+          <div id="varnVowelsGrid" class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-[repeat(13,minmax(0,1fr))] gap-2"></div>
         </div>
 
         <div class="glass-card rounded-2xl p-5 space-y-4">
@@ -804,16 +1083,16 @@
       <!-- Sub-view: Flashcards & Quiz -->
       <div id="sview-quiz" class="sview hidden grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Flashcard -->
-        <div class="lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-violet-300">Study Flashcard</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-saffron">Study Flashcard</span>
             <span id="flashIdxLabel" class="text-xs text-[color:var(--text-secondary)]">1 / 12</span>
           </div>
-          <div id="flashCardBox" class="min-h-[210px] p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-center cursor-pointer hover:border-violet-400/50 transition">
+          <div id="flashCardBox" class="min-h-[210px] p-5 rounded-2xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] flex flex-col items-center justify-center text-center cursor-pointer hover:border-[color:var(--accent-border)] transition">
             <div id="flashFront">
-              <div id="flashDeva" class="font-devanagari text-xl font-bold text-amber-100 leading-relaxed"></div>
+              <div id="flashDeva" class="font-devanagari text-xl font-bold text-ink leading-relaxed"></div>
               <div id="flashIast" class="text-xs italic text-[color:var(--text-secondary)] mt-2"></div>
-              <div class="text-[11px] text-violet-300 mt-4">Click card to reveal meaning</div>
+              <div class="text-[11px] text-saffron mt-4">Click card to reveal meaning</div>
             </div>
             <div id="flashBack" class="hidden space-y-2">
               <div id="flashMeaning" class="text-sm font-medium leading-relaxed"></div>
@@ -821,20 +1100,20 @@
             </div>
           </div>
           <div class="flex items-center justify-between">
-            <button id="flashPrevBtn" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold">&larr; Prev</button>
-            <button id="flashFlipBtn" class="px-4 py-2 rounded-xl bg-violet-500/20 text-violet-200 border border-violet-400/30 text-xs font-semibold">Flip Card</button>
-            <button id="flashNextBtn" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold">Next &rarr;</button>
+            <button id="flashPrevBtn" class="px-4 py-2 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs font-semibold">&larr; Prev</button>
+            <button id="flashFlipBtn" class="px-4 py-2 rounded-xl bg-[color:var(--accent-soft)] text-saffron border border-[color:var(--accent-border)] text-xs font-semibold">Flip Card</button>
+            <button id="flashNextBtn" class="px-4 py-2 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs font-semibold">Next &rarr;</button>
           </div>
         </div>
 
         <!-- Multiple-Choice Quiz -->
-        <div class="lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-[color:var(--accent)]">Sanskrit Meaning Quiz</span>
-            <span id="quizScoreLabel" class="text-xs font-bold text-teal-300">Score: 0 / 0</span>
+            <span id="quizScoreLabel" class="text-xs font-bold text-sage">Score: 0 / 0</span>
           </div>
           <div class="space-y-3">
-            <div id="quizPromptDeva" class="font-devanagari text-lg font-bold text-amber-100"></div>
+            <div id="quizPromptDeva" class="font-devanagari text-lg font-bold text-ink"></div>
             <div id="quizPromptIast" class="text-xs italic text-[color:var(--text-secondary)]"></div>
             <div id="quizOptions" class="space-y-2 pt-2"></div>
           </div>
@@ -864,10 +1143,10 @@
     <section id="view-workout" class="app-view hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold">Workout Count &amp; Surya Namaskar</h1>
+          <h1 class="text-xl sm:text-2xl font-semibold">Workout Count &amp; Surya Namaskar</h1>
           <p class="text-xs text-[color:var(--text-secondary)]">Tactile rep counter, 12-pose Surya Namaskar with Sun Mantras, HIIT/Tabata timer &amp; routines</p>
         </div>
-        <div class="flex flex-wrap gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div class="flex flex-wrap gap-1.5 bg-[color:var(--bg-secondary)] p-1 rounded-xl border border-[color:var(--border-subtle)]">
           <button data-wsub="reps" class="wsub-btn px-3 py-1.5 rounded-lg text-xs transition">Rep Counter</button>
           <button data-wsub="surya" class="wsub-btn px-3 py-1.5 rounded-lg text-xs transition">Surya Namaskar</button>
           <button data-wsub="hiit" class="wsub-btn px-3 py-1.5 rounded-lg text-xs transition">HIIT / Tabata</button>
@@ -877,9 +1156,9 @@
 
       <!-- Sub-view: Rep Counter -->
       <div id="wview-reps" class="wview grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col items-center justify-between gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col items-center justify-between gap-5">
           <div class="w-full flex flex-wrap items-center justify-between gap-2">
-            <select id="exerciseSelect" class="px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-white/15 text-xs font-semibold">
+            <select id="exerciseSelect" class="px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-xs font-semibold">
               <option value="Push-ups|0.45">Push-ups (Chest / Triceps)</option>
               <option value="Squats|0.40">Bodyweight Squats (Legs)</option>
               <option value="Hindu Dand|0.65">Hindu Push-ups / Dand (Full Body)</option>
@@ -895,55 +1174,55 @@
             </select>
             <div class="flex items-center gap-2 text-xs">
               <span>Target:</span>
-              <input id="repTargetInput" type="number" min="1" max="500" value="15" class="w-16 px-2 py-1 rounded-lg bg-white/5 border border-white/15 text-center font-bold" />
+              <input id="repTargetInput" type="number" min="1" max="500" value="15" class="w-16 px-2 py-1 rounded-lg bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-center font-bold" />
               <span>Sets:</span>
               <span id="repSetDisplay" class="font-bold text-[color:var(--accent)]">Set 1</span>
             </div>
           </div>
 
-          <button id="repTapBtn" class="touch-manipulation select-none w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-gradient-to-br from-rose-500/20 via-[color:var(--bg-secondary)] to-amber-500/20 border-2 border-rose-400/60 hover:border-rose-400 active:scale-95 transition flex flex-col items-center justify-center shadow-2xl">
-            <span class="text-xs uppercase tracking-widest text-rose-300 font-semibold">Tap / Space</span>
-            <span id="repCountNum" class="text-6xl font-extrabold tabular-nums my-1">0</span>
+          <button id="repTapBtn" class="touch-manipulation select-none w-48 h-48 sm:w-52 sm:h-52 rounded-full active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="text-xs uppercase tracking-widest text-terra font-semibold">Tap / Space</span>
+            <span id="repCountNum" class="text-6xl font-semibold tabular-nums my-1">0</span>
             <span id="repCalEst" class="text-xs text-[color:var(--text-secondary)]">~0 kcal</span>
           </button>
 
-          <div class="w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+          <div class="w-full p-3.5 rounded-2xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span id="voiceMicDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                <span id="voiceMicDot" class="w-2.5 h-2.5 rounded-full bg-[color:var(--text-tertiary)]"></span>
                 <span class="text-xs font-bold">Hands-Free Voice Counter</span>
                 <span id="voiceStatusBadge" class="text-[11px] text-[color:var(--text-secondary)]">Ready (English &amp; Hindi)</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <button id="voiceMicToggleBtn" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 text-xs font-bold flex items-center gap-1.5 transition">
+                <button id="voiceMicToggleBtn" class="px-3 py-1.5 rounded-xl sage-btn text-xs font-bold flex items-center gap-1.5 transition">
                   <i data-lucide="mic" class="w-3.5 h-3.5"></i> Start Voice
                 </button>
-                <button id="voiceSimToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-semibold transition">Test Voice</button>
+                <button id="voiceSimToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-[11px] font-semibold transition">Test Voice</button>
               </div>
             </div>
             <div id="voiceTranscriptLine" class="text-[11px] text-[color:var(--text-secondary)]">Say "one, two, three...", "ek, do, teen...", "rep", "set done", or "reset" — hands-free!</div>
-            <div id="voiceSimBar" class="hidden pt-2 border-t border-white/10 space-y-2">
+            <div id="voiceSimBar" class="hidden pt-2 border-t border-[color:var(--border-subtle)] space-y-2">
               <div class="flex gap-1.5">
-                <input id="voiceSimInput" type="text" placeholder='Simulate spoken command (e.g. "one", "paanch", "set done")' class="flex-1 px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/15 text-xs" />
+                <input id="voiceSimInput" type="text" placeholder='Simulate spoken command (e.g. "one", "paanch", "set done")' class="flex-1 px-2.5 py-1.5 rounded-lg bg-[color:var(--bg-input)] border border-[color:var(--border-subtle)] text-xs" />
                 <button id="voiceSimSendBtn" class="px-3 py-1.5 rounded-lg accent-btn text-xs">Speak</button>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <button data-vsim="one" class="vsim-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px]">"One"</button>
-                <button data-vsim="two" class="vsim-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px]">"Two"</button>
-                <button data-vsim="paanch" class="vsim-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px]">"Paanch"</button>
-                <button data-vsim="rep" class="vsim-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px]">"Rep"</button>
-                <button data-vsim="set done" class="vsim-chip px-2.5 py-1 rounded-lg bg-teal-400/15 hover:bg-teal-400/25 border border-teal-400/30 text-teal-200 text-[11px]">"Set done"</button>
-                <button data-vsim="reset" class="vsim-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px]">"Reset"</button>
+                <button data-vsim="one" class="vsim-chip px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-[11px]">"One"</button>
+                <button data-vsim="two" class="vsim-chip px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-[11px]">"Two"</button>
+                <button data-vsim="paanch" class="vsim-chip px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-[11px]">"Paanch"</button>
+                <button data-vsim="rep" class="vsim-chip px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-[11px]">"Rep"</button>
+                <button data-vsim="set done" class="vsim-chip px-2.5 py-1 rounded-lg bg-[color:var(--accent-2-soft)] hover:bg-[color:var(--accent-2-soft)] border border-[color:var(--accent-2-border)] text-sage text-[11px]">"Set done"</button>
+                <button data-vsim="reset" class="vsim-chip px-2.5 py-1 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-[11px]">"Reset"</button>
               </div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <button id="repAutoPaceBtn" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold flex items-center gap-1.5">
+            <button id="repAutoPaceBtn" class="px-4 py-2 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold flex items-center gap-1.5">
               <i data-lucide="timer" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i> Auto-Pacer (2.5s)
             </button>
             <button id="repCompleteSetBtn" class="accent-btn px-5 py-2 rounded-xl text-xs">Complete Set &amp; Rest</button>
-            <button id="repResetBtn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold">Reset</button>
+            <button id="repResetBtn" class="px-3.5 py-2 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold">Reset</button>
           </div>
         </div>
 
@@ -951,25 +1230,25 @@
           <div class="glass-card rounded-2xl p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold">Rest Timer</h3>
-              <span id="restTimerReadout" class="text-2xl font-extrabold font-mono text-teal-300">00:45</span>
+              <span id="restTimerReadout" class="text-2xl font-semibold font-mono text-sage">00:45</span>
             </div>
             <div class="flex gap-2">
-              <button data-rest="30" class="rest-preset flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs border border-white/10">30s</button>
-              <button data-rest="45" class="rest-preset flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs border border-white/10">45s</button>
-              <button data-rest="60" class="rest-preset flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs border border-white/10">60s</button>
-              <button data-rest="90" class="rest-preset flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs border border-white/10">90s</button>
+              <button data-rest="30" class="rest-preset flex-1 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs border border-[color:var(--border-subtle)]">30s</button>
+              <button data-rest="45" class="rest-preset flex-1 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs border border-[color:var(--border-subtle)]">45s</button>
+              <button data-rest="60" class="rest-preset flex-1 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs border border-[color:var(--border-subtle)]">60s</button>
+              <button data-rest="90" class="rest-preset flex-1 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs border border-[color:var(--border-subtle)]">90s</button>
             </div>
-            <button id="restStartBtn" class="w-full py-2 rounded-xl bg-teal-400/15 hover:bg-teal-400/25 text-teal-200 border border-teal-400/30 text-xs font-semibold">Start / Stop Rest Timer</button>
+            <button id="restStartBtn" class="w-full py-2 rounded-xl bg-[color:var(--accent-2-soft)] hover:bg-[color:var(--accent-2-soft)] text-sage border border-[color:var(--accent-2-border)] text-xs font-semibold">Start / Stop Rest Timer</button>
           </div>
 
-          <div class="glass-card rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <div id="exerciseCueBox" class="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-[color:var(--text-secondary)] mb-3">
-              <div class="font-bold text-white/90 mb-1">Form &amp; Breathing Cue</div>
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div id="exerciseCueBox" class="p-3.5 rounded-xl surface-muted text-xs text-muted leading-relaxed">
+              <div class="font-semibold text-ink mb-1">Form &amp; Breathing Cue</div>
               <div id="exerciseCueText">Keep core braced, exhale on exertion, and move through full range of motion.</div>
             </div>
-            <h3 class="text-sm font-bold">Today's Logged Sets</h3>
-              <span id="todayTotalReps" class="text-xs font-bold text-[color:var(--accent)]">0 reps</span>
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base text-ink">Today's Logged Sets</h3>
+              <span id="todayTotalReps" class="text-xs font-mono font-medium text-saffron">0 reps</span>
             </div>
             <div id="workoutSetsList" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
           </div>
@@ -978,22 +1257,22 @@
 
       <!-- Sub-view: Guided 12-Pose Surya Namaskar -->
       <div id="wview-surya" class="wview hidden grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
           <div class="flex items-center justify-between">
-            <span id="suryaStepBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/15 text-amber-300">Pose 1 of 12</span>
+            <span id="suryaStepBadge" class="text-xs font-mono font-medium px-3 py-1 rounded-full saffron-chip">Pose 1 of 12</span>
             <div class="flex items-center gap-2 text-xs">
               <span>Rounds Completed:</span>
-              <span id="suryaRoundsDone" class="font-extrabold text-[color:var(--accent-2)]">0</span>
+              <span id="suryaRoundsDone" class="font-semibold text-[color:var(--accent-2)]">0</span>
             </div>
           </div>
 
-          <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center space-y-2.5">
-            <div id="suryaSanskrit" class="font-devanagari text-2xl sm:text-3xl font-bold text-amber-200">प्रणामासन</div>
+          <div class="p-5 rounded-2xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-center space-y-2.5">
+            <div id="suryaSanskrit" class="font-devanagari text-2xl sm:text-3xl font-bold text-ink">प्रणामासन</div>
             <div id="suryaEnglish" class="text-base font-bold">Pranamasana (Prayer Pose)</div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/15 text-teal-200 text-xs font-semibold">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[color:var(--accent-2-soft)] text-sage text-xs font-semibold">
               <i data-lucide="wind" class="w-3.5 h-3.5"></i> <span id="suryaBreath">Exhale</span>
             </div>
-            <div class="pt-2 border-t border-white/10">
+            <div class="pt-2 border-t border-[color:var(--border-subtle)]">
               <div id="suryaMantraDeva" class="font-devanagari text-lg font-semibold text-[color:var(--accent)]">ॐ मित्राय नमः</div>
               <div id="suryaMantraIast" class="text-xs italic text-[color:var(--text-secondary)]">Oṃ Mitrāya Namaḥ — Salutation to the friend of all</div>
             </div>
@@ -1003,16 +1282,16 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs">
               <span>Pace:</span>
-              <select id="suryaPaceSel" class="px-2.5 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] border border-white/15">
+              <select id="suryaPaceSel" class="px-2.5 py-1.5 rounded-lg bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)]">
                 <option value="4">4s / pose (Dynamic)</option>
                 <option value="6" selected>6s / pose (Classic)</option>
                 <option value="10">10s / pose (Meditative)</option>
               </select>
             </div>
             <div class="flex items-center gap-2">
-              <button id="suryaPrevBtn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold">&larr;</button>
+              <button id="suryaPrevBtn" class="px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs font-semibold">&larr;</button>
               <button id="suryaPlayBtn" class="accent-btn px-5 py-2 rounded-xl text-xs">Start Guided Flow</button>
-              <button id="suryaNextBtn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold">&rarr;</button>
+              <button id="suryaNextBtn" class="px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] text-xs font-semibold">&rarr;</button>
             </div>
           </div>
         </div>
@@ -1024,37 +1303,37 @@
       </div>
 
       <!-- Sub-view: HIIT / Tabata Timer -->
-      <div id="wview-hiit" class="wview hidden glass-card rounded-3xl p-6 max-w-2xl mx-auto space-y-5 text-center">
+      <div id="wview-hiit" class="wview hidden glass-card rounded-2xl p-6 max-w-2xl mx-auto space-y-5 text-center">
         <div class="flex flex-wrap justify-center gap-2">
-          <button data-hiit="20,10,8" class="hiit-preset px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold">Tabata (20s / 10s &times; 8)</button>
-          <button data-hiit="40,20,10" class="hiit-preset px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold">Warrior HIIT (40s / 20s &times; 10)</button>
-          <button data-hiit="30,15,8" class="hiit-preset px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold">Core Burn (30s / 15s &times; 8)</button>
+          <button data-hiit="20,10,8" class="hiit-preset px-3 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold">Tabata (20s / 10s &times; 8)</button>
+          <button data-hiit="40,20,10" class="hiit-preset px-3 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold">Warrior HIIT (40s / 20s &times; 10)</button>
+          <button data-hiit="30,15,8" class="hiit-preset px-3 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold">Core Burn (30s / 15s &times; 8)</button>
         </div>
 
         <div class="grid grid-cols-3 gap-3 max-w-md mx-auto text-left">
           <div>
             <label class="text-xs text-[color:var(--text-secondary)]">Work (s)</label>
-            <input id="hiitWork" type="number" min="5" max="180" value="20" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+            <input id="hiitWork" type="number" min="5" max="180" value="20" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
           </div>
           <div>
             <label class="text-xs text-[color:var(--text-secondary)]">Rest (s)</label>
-            <input id="hiitRest" type="number" min="5" max="120" value="10" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+            <input id="hiitRest" type="number" min="5" max="120" value="10" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
           </div>
           <div>
             <label class="text-xs text-[color:var(--text-secondary)]">Rounds</label>
-            <input id="hiitRounds" type="number" min="1" max="30" value="8" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold" />
+            <input id="hiitRounds" type="number" min="1" max="30" value="8" class="mt-1 w-full px-3 py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] text-sm font-bold" />
           </div>
         </div>
 
         <div class="py-4">
-          <div id="hiitPhaseBadge" class="text-xs font-bold uppercase tracking-widest text-rose-300">READY</div>
-          <div id="hiitCountdown" class="text-6xl font-extrabold tabular-nums my-2">00:20</div>
+          <div id="hiitPhaseBadge" class="text-xs font-mono font-medium uppercase tracking-[0.16em] text-saffron">READY</div>
+          <div id="hiitCountdown" class="text-6xl font-semibold tabular-nums my-2">00:20</div>
           <div id="hiitRoundReadout" class="text-xs text-[color:var(--text-secondary)]">Round 1 of 8</div>
         </div>
 
         <div class="flex justify-center gap-3">
           <button id="hiitToggleBtn" class="accent-btn px-7 py-2.5 rounded-xl text-sm">Start Timer</button>
-          <button id="hiitResetBtn" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold">Reset</button>
+          <button id="hiitResetBtn" class="px-5 py-2.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-sm font-semibold">Reset</button>
         </div>
       </div>
 
@@ -1065,37 +1344,37 @@
   </main>
 
   <!-- Soundscape & Voice Settings Drawer Modal -->
-  <div id="audioDrawer" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="glass-card rounded-3xl p-6 w-full max-w-md space-y-5 border border-white/20">
+  <div id="audioDrawer" class="modal-scrim fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-md space-y-5 border border-[color:var(--border-strong)]">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-bold flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-[color:var(--accent)]"></i> Soundscape &amp; Voice Engine</h2>
-        <button id="closeAudioBtn" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button id="closeAudioBtn" class="p-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <div class="space-y-4 text-xs">
         <div class="space-y-1.5">
           <label class="font-semibold text-[color:var(--text-secondary)]">Tanpura Ambient Drone</label>
           <div class="grid grid-cols-3 gap-2">
-            <button data-drone="off" class="drone-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">Off</button>
-            <button data-drone="C#" class="drone-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">C# (138.6Hz)</button>
-            <button data-drone="D" class="drone-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">D (146.8Hz)</button>
+            <button data-drone="off" class="drone-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">Off</button>
+            <button data-drone="C#" class="drone-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">C# (138.6Hz)</button>
+            <button data-drone="D" class="drone-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">D (146.8Hz)</button>
           </div>
         </div>
 
         <div class="space-y-1.5">
           <label class="font-semibold text-[color:var(--text-secondary)]">Binaural Frequency Layer</label>
           <div class="grid grid-cols-3 gap-2">
-            <button data-bin="off" class="bin-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">Off</button>
-            <button data-bin="432hz" class="bin-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">432 Hz</button>
-            <button data-bin="528hz" class="bin-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">528 Hz</button>
-            <button data-bin="theta-4hz" class="bin-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">Theta 4Hz</button>
-            <button data-bin="theta-6hz" class="bin-btn py-2 rounded-xl bg-white/5 border border-white/10 font-semibold">Theta 6Hz</button>
+            <button data-bin="off" class="bin-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">Off</button>
+            <button data-bin="432hz" class="bin-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">432 Hz</button>
+            <button data-bin="528hz" class="bin-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">528 Hz</button>
+            <button data-bin="theta-4hz" class="bin-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">Theta 4Hz</button>
+            <button data-bin="theta-6hz" class="bin-btn py-2 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] font-semibold">Theta 6Hz</button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-2 border-t border-white/10">
+        <div class="flex items-center justify-between pt-2 border-t border-[color:var(--border-subtle)]">
           <span class="font-semibold">Spoken Voice Guidance (TTS)</span>
-          <input id="voiceEnabledChk" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+          <input id="voiceEnabledChk" type="checkbox" checked class="w-4 h-4" />
         </div>
 
         <div class="space-y-1">
@@ -1103,45 +1382,45 @@
             <span class="text-[color:var(--text-secondary)]">Voice Pace</span>
             <span id="voiceRateVal" class="font-mono">0.88x</span>
           </div>
-          <input id="voiceRateSlider" type="range" min="0.65" max="1.2" step="0.05" value="0.88" class="w-full accent-amber-400" />
+          <input id="voiceRateSlider" type="range" min="0.65" max="1.2" step="0.05" value="0.88" class="w-full" />
         </div>
 
         <div class="flex items-center justify-between">
           <span class="font-semibold">Haptic Vibration (Mobile)</span>
-          <input id="hapticEnabledChk" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+          <input id="hapticEnabledChk" type="checkbox" checked class="w-4 h-4" />
         </div>
       </div>
 
-      <button id="testBellBtn" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold">Test Singing Bowl &amp; Voice</button>
+      <button id="testBellBtn" class="w-full py-2.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold">Test Singing Bowl &amp; Voice</button>
     </div>
   </div>
 
   <!-- Interactive 7-Step Guided Tour Card -->
   <div id="tourOverlay" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden w-[94%] max-w-xl">
-    <div class="glass-card rounded-3xl p-5 border-2 border-[color:var(--accent)]/60 shadow-2xl space-y-3 bg-[color:var(--bg-primary)]/95">
+    <div class="glass-card rounded-2xl p-5 border border-[color:var(--accent-border)] space-y-3" style="box-shadow:0 20px 50px -16px rgba(0,0,0,0.45);">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span id="tourStepPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full accent-btn">Step 1 / 7</span>
-          <h3 id="tourTitle" class="text-sm sm:text-base font-extrabold">Your Daily Sadhana Hub</h3>
+          <h3 id="tourTitle" class="text-sm sm:text-base font-semibold">Your Daily Sadhana Hub</h3>
         </div>
-        <button id="tourCloseBtn" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15" title="Close Tour"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button id="tourCloseBtn" class="p-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]" title="Close Tour"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-        <div id="tourProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-teal-400 transition-all duration-300" style="width:14%"></div>
+      <div class="w-full h-1.5 rounded-full bg-[color:var(--bg-elevated)] overflow-hidden">
+        <div id="tourProgressBar" class="h-full sanctuary-progress transition-all duration-300" style="width:14%"></div>
       </div>
       <p id="tourDesc" class="text-xs sm:text-sm text-[color:var(--text-secondary)] leading-relaxed"></p>
-      <div class="p-2.5 rounded-xl bg-teal-400/10 border border-teal-400/25 text-xs text-teal-200">
+      <div class="p-2.5 rounded-xl bg-[color:var(--accent-2-soft)] border border-[color:var(--accent-2-border)] text-xs text-sage">
         <strong>Try it now:</strong> <span id="tourTip"></span>
       </div>
       <div class="flex items-center justify-between pt-1">
-        <button id="tourPrevBtn" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold">&larr; Back</button>
+        <button id="tourPrevBtn" class="px-3.5 py-1.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs font-semibold">&larr; Back</button>
         <button id="tourNextBtn" class="accent-btn px-5 py-1.5 rounded-xl text-xs">Next &rarr;</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastEl" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl glass-card border border-[color:var(--accent)]/50 text-xs font-semibold shadow-2xl"></div>
+  <div id="toastEl" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl glass-card border border-[color:var(--accent-border)] text-xs font-medium text-ink" style="box-shadow:0 12px 32px -12px rgba(0,0,0,0.4);"></div>
 
   <script>
     // =========================================================================
@@ -1154,7 +1433,7 @@
         sanskritName: 'Nadi Shodhana • Alternate Nostril',
         description: 'Balances the left (Ida) and right (Pingala) energy channels, harmonizing the nervous system and quieting mental chatter.',
         benefits: ['Balances hemispheres', 'Reduces anxiety', 'Clears nadis'],
-        accentColor: '#2DD4BF',
+        accentColor: '#6b9e78',
         defaultRounds: 6,
         steps: [
           { phase: 'inhale', label: 'Inhale Left Nostril', durationSec: 4, voiceCue: 'Close your right nostril, inhale through the left', nostril: 'left', chime: true },
@@ -1171,7 +1450,7 @@
         sanskritName: 'Sama Vritti • Equal Ratio (4-4-4-4)',
         description: 'Equal-duration inhale, hold, exhale, and rest phases for instant focus and nervous system poise.',
         benefits: ['Sharpens focus', 'Steadies heart rate', 'Builds CO2 tolerance'],
-        accentColor: '#38BDF8',
+        accentColor: '#8d9b8f',
         defaultRounds: 8,
         steps: [
           { phase: 'inhale', label: 'Inhale Deeply', durationSec: 4, voiceCue: 'Inhale deeply', chime: true },
@@ -1186,7 +1465,7 @@
         sanskritName: 'Parasympathetic Reset',
         description: 'Extended retention and long exhalation activate the vagus nerve, shifting the body into deep rest.',
         benefits: ['Deep sleep aid', 'Vagus nerve reset', 'Calms cortisol'],
-        accentColor: '#A78BFA',
+        accentColor: '#a68c6d',
         defaultRounds: 6,
         steps: [
           { phase: 'inhale', label: 'Inhale Quietly', durationSec: 4, voiceCue: 'Inhale quietly', chime: true },
@@ -1200,7 +1479,7 @@
         sanskritName: 'Skull Shining Breath',
         description: 'Energizing kriya with rhythmic abdominal exhalations and passive inhalations, followed by serene retention.',
         benefits: ['Awakens energy', 'Clears sinuses', 'Ignites core agni'],
-        accentColor: '#EAB308',
+        accentColor: '#d48a29',
         defaultRounds: 3,
         steps: [
           { phase: 'kapalbhati-stroke', label: 'Active Exhale Strokes', durationSec: 20, voiceCue: 'Begin rhythmic exhale strokes', chime: true },
@@ -1215,7 +1494,7 @@
         sanskritName: 'Humming Bee Breath',
         description: 'Soothing inhale followed by a resonant humming exhalation that calms anxious thoughts.',
         benefits: ['Boosts nitric oxide', 'Soothes mind', 'Vocal resonance'],
-        accentColor: '#F472B6',
+        accentColor: '#b88272',
         defaultRounds: 6,
         steps: [
           { phase: 'inhale', label: 'Inhale Deeply', durationSec: 4, voiceCue: 'Inhale deeply', chime: true },
@@ -1226,13 +1505,13 @@
     ];
 
     const REIKI_CHAKRAS = [
-      { id: 'crown', name: 'Crown Chakra', sanskritName: 'Sahasrara', color: '#C084FC', y: 36, frequencyHz: 480, handPlacement: 'Rest palms lightly over the top of the head.', affirmation: 'I am connected to boundless peace, clarity, and universal light.' },
-      { id: 'third-eye', name: 'Third Eye Chakra', sanskritName: 'Ajna', color: '#818CF8', y: 58, frequencyHz: 426.7, handPlacement: 'Cup palms gently over the forehead and brow.', affirmation: 'My intuition is clear, calm, and deeply trustworthy.' },
-      { id: 'throat', name: 'Throat Chakra', sanskritName: 'Vishuddha', color: '#38BDF8', y: 92, frequencyHz: 384, handPlacement: 'Hover or rest fingertips softly near the base of the throat.', affirmation: 'I speak my truth with gentleness, wisdom, and ease.' },
-      { id: 'heart', name: 'Heart Chakra', sanskritName: 'Anahata', color: '#2DD4BF', y: 132, frequencyHz: 341.3, handPlacement: 'Place both palms over the center of the chest.', affirmation: 'My heart is open to unconditional compassion, healing, and gratitude.' },
-      { id: 'solar-plexus', name: 'Solar Plexus Chakra', sanskritName: 'Manipura', color: '#EAB308', y: 174, frequencyHz: 320, handPlacement: 'Rest palms softly just above the navel.', affirmation: 'I radiate calm confidence, inner strength, and balanced vitality.' },
-      { id: 'sacral', name: 'Sacral Chakra', sanskritName: 'Svadhisthana', color: '#FB923C', y: 214, frequencyHz: 288, handPlacement: 'Place palms over the lower abdomen below the navel.', affirmation: 'Creative energy and emotional harmony flow freely within me.' },
-      { id: 'root', name: 'Root Chakra', sanskritName: 'Muladhara', color: '#F87171', y: 254, frequencyHz: 256, handPlacement: 'Rest hands gently on the lower hips or thighs.', affirmation: 'I am grounded, safe, supported, and anchored in the present moment.' }
+      { id: 'crown', name: 'Crown Chakra', sanskritName: 'Sahasrara', color: '#a89cb8', y: 36, frequencyHz: 480, handPlacement: 'Rest palms lightly over the top of the head.', affirmation: 'I am connected to boundless peace, clarity, and universal light.' },
+      { id: 'third-eye', name: 'Third Eye Chakra', sanskritName: 'Ajna', color: '#7c85a6', y: 58, frequencyHz: 426.7, handPlacement: 'Cup palms gently over the forehead and brow.', affirmation: 'My intuition is clear, calm, and deeply trustworthy.' },
+      { id: 'throat', name: 'Throat Chakra', sanskritName: 'Vishuddha', color: '#7094a3', y: 92, frequencyHz: 384, handPlacement: 'Hover or rest fingertips softly near the base of the throat.', affirmation: 'I speak my truth with gentleness, wisdom, and ease.' },
+      { id: 'heart', name: 'Heart Chakra', sanskritName: 'Anahata', color: '#6b9e78', y: 132, frequencyHz: 341.3, handPlacement: 'Place both palms over the center of the chest.', affirmation: 'My heart is open to unconditional compassion, healing, and gratitude.' },
+      { id: 'solar-plexus', name: 'Solar Plexus Chakra', sanskritName: 'Manipura', color: '#d49a3a', y: 174, frequencyHz: 320, handPlacement: 'Rest palms softly just above the navel.', affirmation: 'I radiate calm confidence, inner strength, and balanced vitality.' },
+      { id: 'sacral', name: 'Sacral Chakra', sanskritName: 'Svadhisthana', color: '#cc7b44', y: 214, frequencyHz: 288, handPlacement: 'Place palms over the lower abdomen below the navel.', affirmation: 'Creative energy and emotional harmony flow freely within me.' },
+      { id: 'root', name: 'Root Chakra', sanskritName: 'Muladhara', color: '#b85d52', y: 254, frequencyHz: 256, handPlacement: 'Rest hands gently on the lower hips or thighs.', affirmation: 'I am grounded, safe, supported, and anchored in the present moment.' }
     ];
 
     const SHLOKAS = [
@@ -1380,7 +1659,7 @@
 
     function defaultState() {
       return {
-        theme: 'parchment',
+        theme: 'sandhya',
         audio: { muted: false, drone: 'off', binaural: 'off', voice: true, voiceRate: 0.88, haptics: true },
         streak: 0,
         lastActiveDate: null,
@@ -1663,14 +1942,16 @@
     });
     document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('dashboard'));
 
-    const THEME_ORDER = ['parchment', 'sandhya', 'obsidian'];
+    const THEME_ORDER = ['sandhya', 'parchment', 'obsidian'];
     function syncChartTheme() {
       if (!sadhanaChart) return;
       const cs = getComputedStyle(document.documentElement);
-      const txt = cs.getPropertyValue('--text-secondary').trim() || '#57534E';
-      const grid = cs.getPropertyValue('--border-subtle').trim() || '#E7E0D5';
-      const bar = cs.getPropertyValue('--accent-2').trim() || '#0F766E';
-      sadhanaChart.data.datasets[0].backgroundColor = bar + 'BB';
+      const txt = cs.getPropertyValue('--text-secondary').trim() || '#9a8d7e';
+      const grid = cs.getPropertyValue('--border-subtle').trim() || 'rgba(242,236,227,0.085)';
+      const bar = cs.getPropertyValue('--accent-2').trim() || '#6b9e78';
+      const barHover = cs.getPropertyValue('--accent').trim() || '#d48a29';
+      sadhanaChart.data.datasets[0].backgroundColor = bar + 'C8';
+      sadhanaChart.data.datasets[0].hoverBackgroundColor = barHover;
       sadhanaChart.data.datasets[0].borderColor = bar;
       sadhanaChart.options.scales.x.ticks.color = txt;
       sadhanaChart.options.scales.y.ticks.color = txt;
@@ -1685,26 +1966,28 @@
       const btn = document.getElementById('themeCycleBtn');
       if (lbl && btn) {
         const meta = {
-          parchment: { label: 'Dark Mode', icon: 'moon' },
-          sandhya: { label: 'AMOLED', icon: 'sparkles' },
-          obsidian: { label: 'Light Mode', icon: 'sun' }
-        }[t] || { label: 'Dark Mode', icon: 'moon' };
-        btn.innerHTML = `<i data-lucide="${meta.icon}" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i><span id="themeLabel">${meta.label}</span>`;
+          sandhya: { label: 'Parchment', icon: 'sun', color: '#141210' },
+          parchment: { label: 'Obsidian', icon: 'moon', color: '#f9f5ee' },
+          obsidian: { label: 'Sandhya', icon: 'lamp', color: '#0b0a09' }
+        }[t] || { label: 'Parchment', icon: 'sun', color: '#141210' };
+        const metaEl = document.getElementById('metaThemeColor');
+        if (metaEl) metaEl.setAttribute('content', meta.color);
+        btn.innerHTML = `<i data-lucide="${meta.icon}" class="w-3.5 h-3.5 text-saffron"></i><span id="themeLabel">${meta.label}</span>`;
         if (window.lucide) lucide.createIcons();
       }
       requestAnimationFrame(syncChartTheme);
     }
-    if (!THEME_ORDER.includes(state.theme)) state.theme = 'parchment';
+    if (!THEME_ORDER.includes(state.theme)) state.theme = 'sandhya';
     applyTheme(state.theme);
     document.getElementById('themeCycleBtn').addEventListener('click', () => {
       const next = THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length];
       applyTheme(next);
-      const tNames = { parchment: 'Parchment Light', sandhya: 'Sandhya Dark Mode', obsidian: 'Obsidian AMOLED Dark' }; showToast(`Switched to ${tNames[next] || next}`);
+      const tNames = { sandhya: 'Sandhya Warm Dark', parchment: 'Serene Parchment Light', obsidian: 'Quiet Obsidian Dark' }; showToast(`Switched to ${tNames[next] || next}`);
     });
 
     function updateAudioUI() {
       const mBtn = document.getElementById('muteMasterBtn');
-      mBtn.innerHTML = `<i data-lucide="${state.audio.muted ? 'volume-x' : 'volume-2'}" class="w-4 h-4 ${state.audio.muted ? 'text-rose-400' : ''}"></i>`;
+      mBtn.innerHTML = `<i data-lucide="${state.audio.muted ? 'volume-x' : 'volume-2'}" class="w-4 h-4 ${state.audio.muted ? 'text-terra' : ''}"></i>`;
       document.querySelectorAll('.drone-btn').forEach(b => b.classList.toggle('subtab-active', b.dataset.drone === state.audio.drone));
       document.querySelectorAll('.bin-btn').forEach(b => b.classList.toggle('subtab-active', b.dataset.bin === state.audio.binaural));
       document.getElementById('voiceEnabledChk').checked = state.audio.voice;
@@ -1790,7 +2073,7 @@
         list.innerHTML = state.sessions.slice(0, 10).map(item => `
           <div class="py-2.5 flex items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-white/10 mr-2">${item.pillar}</span>
+              <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded surface-muted text-saffron mr-2.5">${item.pillar}</span>
               <span class="font-semibold text-xs sm:text-sm">${item.title}</span>
               <span class="text-xs text-[color:var(--text-secondary)] ml-1.5">${item.detail}</span>
             </div>
@@ -1823,10 +2106,12 @@
               datasets: [{
                 label: 'Sessions Completed',
                 data: counts,
-                backgroundColor: 'rgba(45, 212, 191, 0.55)',
-                borderColor: '#2DD4BF',
-                borderWidth: 1.5,
-                borderRadius: 8
+                backgroundColor: 'rgba(107, 158, 120, 0.78)',
+                hoverBackgroundColor: '#d48a29',
+                borderColor: '#6b9e78',
+                borderWidth: 1,
+                borderRadius: 6,
+                maxBarThickness: 36
               }]
             },
             options: {
@@ -1834,8 +2119,8 @@
               maintainAspectRatio: false,
               plugins: { legend: { display: false } },
               scales: {
-                y: { beginAtZero: true, ticks: { stepSize: 1, color: '#94A3B8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
-                x: { ticks: { color: '#94A3B8' }, grid: { display: false } }
+                y: { beginAtZero: true, ticks: { stepSize: 1, color: '#9a8d7e', font: { family: 'JetBrains Mono, monospace', size: 11 } }, grid: { color: 'rgba(242,236,227,0.085)' }, border: { display: false } },
+                x: { ticks: { color: '#9a8d7e', font: { family: 'Inter, sans-serif', size: 11 } }, grid: { display: false }, border: { display: false } }
               }
             }
           });
@@ -1911,15 +2196,15 @@
       wrap.innerHTML = PRANAYAMA_PROTOCOLS.map(p => {
         const active = p.id === activeProtocol.id;
         return `
-          <button data-pid="${p.id}" class="proto-card w-full text-left glass-card rounded-2xl p-4 transition ${active ? 'border-teal-400 bg-teal-400/10' : 'hover:border-white/25'}">
+          <button data-pid="${p.id}" class="proto-card w-full text-left glass-card rounded-2xl p-4 transition ${active ? 'border-[color:var(--accent-2)] bg-[color:var(--accent-2-soft)]' : 'hover:border-[color:var(--border-strong)]'}">
             <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-sm">${p.name}</div>
+              <div class="font-semibold text-sm">${p.name}</div>
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background:${p.accentColor}22;color:${p.accentColor}">${p.defaultRounds} rounds</span>
             </div>
             <div class="text-[11px] text-[color:var(--text-secondary)] mt-0.5">${p.sanskritName}</div>
             <p class="text-xs text-[color:var(--text-secondary)] mt-2 line-clamp-2">${p.description}</p>
             <div class="flex flex-wrap gap-1 mt-2.5">
-              ${p.benefits.map(b => `<span class="text-[10px] px-2 py-0.5 rounded bg-white/5">${b}</span>`).join('')}
+              ${p.benefits.map(b => `<span class="text-[10px] px-2 py-0.5 rounded bg-[color:var(--bg-secondary)]">${b}</span>`).join('')}
             </div>
           </button>
         `;
@@ -1963,8 +2248,8 @@
 
       const leftEl = document.getElementById('nostrilLeft');
       const rightEl = document.getElementById('nostrilRight');
-      leftEl.className = 'px-2.5 py-1 rounded-full transition ' + (step.nostril === 'left' || step.nostril === 'both' ? 'bg-teal-400/25 text-teal-200 font-bold' : 'text-[color:var(--text-secondary)]');
-      rightEl.className = 'px-2.5 py-1 rounded-full transition ' + (step.nostril === 'right' || step.nostril === 'both' ? 'bg-amber-400/25 text-amber-200 font-bold' : 'text-[color:var(--text-secondary)]');
+      leftEl.className = 'px-2.5 py-1 rounded-full transition ' + (step.nostril === 'left' || step.nostril === 'both' ? 'bg-[color:var(--accent-2-soft)] text-sage font-bold' : 'text-[color:var(--text-secondary)]');
+      rightEl.className = 'px-2.5 py-1 rounded-full transition ' + (step.nostril === 'right' || step.nostril === 'both' ? 'bg-[color:var(--accent-soft)] text-ink font-bold' : 'text-[color:var(--text-secondary)]');
 
       if (step.chime) AudioEngine.playBowl(432, 1.4);
       if (step.humTone) AudioEngine.playHum(step.durationSec);
@@ -2067,12 +2352,12 @@
     function renderSavedRoutines() {
       const el = document.getElementById('savedRoutinesList');
       el.innerHTML = state.savedRoutines.map(r => `
-        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+        <div class="p-3.5 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] flex items-center justify-between gap-2">
           <div>
             <div class="font-bold text-xs sm:text-sm">${r.name}</div>
             <div class="text-[11px] text-[color:var(--text-secondary)]">Ratio ${r.ratio.join('-')} • ${r.rounds} rounds</div>
           </div>
-          <button data-runr="${r.id}" class="run-routine-btn px-3 py-1.5 rounded-lg bg-teal-400/20 text-teal-200 text-xs font-semibold">Launch</button>
+          <button data-runr="${r.id}" class="run-routine-btn px-3 py-1.5 rounded-lg bg-[color:var(--accent-2-soft)] text-sage text-xs font-semibold">Launch</button>
         </div>
       `).join('');
       el.querySelectorAll('.run-routine-btn').forEach(b => {
@@ -2176,7 +2461,7 @@
         return `
           <g data-cid="${ch.id}" class="chakra-node cursor-pointer">
             <circle cx="110" cy="${ch.y}" r="${active ? 16 : 11}" fill="${ch.color}" fill-opacity="${active ? 0.35 : 0.18}" />
-            <circle cx="110" cy="${ch.y}" r="${active ? 9 : 6.5}" fill="${ch.color}" stroke="#fff" stroke-width="${active ? 2 : 0.8}" />
+            <circle cx="110" cy="${ch.y}" r="${active ? 9 : 6.5}" fill="${ch.color}" stroke="var(--bg-card)" stroke-width="${active ? 2.2 : 1}" />
           </g>
         `;
       }).join('');
@@ -2298,8 +2583,8 @@
         document.getElementById('japGoalText').textContent = 'Target: Open Sankalpa (No limit)';
       }
 
-      document.getElementById('japModeManualBtn').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' + (japMode === 'manual' ? 'subtab-active border-transparent' : 'bg-white/5 border-white/10');
-      document.getElementById('japModeAutoBtn').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' + (japMode === 'auto' ? 'subtab-active border-transparent' : 'bg-white/5 border-white/10');
+      document.getElementById('japModeManualBtn').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' + (japMode === 'manual' ? 'subtab-active border-transparent' : 'bg-[color:var(--bg-secondary)] border-[color:var(--border-subtle)]');
+      document.getElementById('japModeAutoBtn').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' + (japMode === 'auto' ? 'subtab-active border-transparent' : 'bg-[color:var(--bg-secondary)] border-[color:var(--border-subtle)]');
       const autoBtn = document.getElementById('japAutoToggleBtn');
       autoBtn.classList.toggle('hidden', japMode !== 'auto');
       if (japMode === 'auto') autoBtn.classList.add('flex');
@@ -2315,7 +2600,7 @@
       // Floating Mantra Animation
       const layer = document.getElementById('japFloatLayer');
       const span = document.createElement('span');
-      span.className = 'float-mantra absolute text-xs font-bold text-amber-300';
+      span.className = 'float-mantra absolute text-xs font-bold text-saffron';
       span.textContent = japMantra;
       layer.appendChild(span);
       setTimeout(() => span.remove(), 900);
@@ -2437,16 +2722,16 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--accent)]">${s.source}</span>
                 <div class="flex items-center gap-1.5">
-                  <button data-speak="${s.id}" class="shloka-speak p-1.5 rounded-lg bg-white/5 hover:bg-white/15" title="Pronounce"><i data-lucide="volume-2" class="w-3.5 h-3.5 text-teal-300"></i></button>
-                  <button data-study="${s.id}" class="shloka-study px-2.5 py-1 rounded-lg text-[11px] font-semibold ${studied ? 'bg-teal-400/20 text-teal-200 border border-teal-400/40' : 'bg-white/5 hover:bg-white/10 border border-white/10'}">${studied ? 'Studied' : 'Mark Studied'}</button>
+                  <button data-speak="${s.id}" class="shloka-speak p-1.5 rounded-lg bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]" title="Pronounce"><i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage"></i></button>
+                  <button data-study="${s.id}" class="shloka-study px-2.5 py-1 rounded-lg text-[11px] font-semibold ${studied ? 'bg-[color:var(--accent-2-soft)] text-sage border border-[color:var(--accent-2-border)]' : 'bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)]'}">${studied ? 'Studied' : 'Mark Studied'}</button>
                 </div>
               </div>
-              <div class="font-devanagari text-base sm:text-lg font-semibold text-amber-100 whitespace-pre-line leading-relaxed">${s.deva}</div>
+              <div class="font-devanagari text-base sm:text-lg font-semibold text-ink whitespace-pre-line leading-relaxed">${s.deva}</div>
               <div class="text-xs italic text-[color:var(--text-secondary)]">${s.iast}</div>
               <p class="text-xs sm:text-sm leading-relaxed">${s.meaning}</p>
             </div>
-            <div class="pt-2.5 border-t border-white/10 text-[11px] text-[color:var(--text-secondary)]">
-              <strong class="text-white/80">Padaccheda:</strong> ${s.words}
+            <div class="pt-2.5 border-t border-[color:var(--border-subtle)] text-[11px] text-[color:var(--text-secondary)]">
+              <strong class="text-ink">Padaccheda:</strong> ${s.words}
             </div>
           </div>
         `;
@@ -2492,8 +2777,8 @@
     function renderVarnamala() {
       const vGrid = document.getElementById('varnVowelsGrid');
       vGrid.innerHTML = VARNAMALA_VOWELS.map((v, idx) => `
-        <button data-vidx="${idx}" class="varn-v-btn p-2.5 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-white/10 text-center transition">
-          <div class="font-devanagari text-xl font-bold text-amber-100">${v.c}</div>
+        <button data-vidx="${idx}" class="varn-v-btn p-2.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--accent-soft)] border border-[color:var(--border-subtle)] text-center transition">
+          <div class="font-devanagari text-xl font-bold text-ink">${v.c}</div>
           <div class="text-[11px] text-[color:var(--text-secondary)]">${v.i}</div>
         </button>
       `).join('');
@@ -2508,7 +2793,7 @@
           <div class="text-xs font-semibold text-[color:var(--text-secondary)]">${grp.title}</div>
           <div class="grid grid-cols-5 sm:grid-cols-8 gap-2">
             ${grp.items.map((it, ii) => `
-              <button data-gi="${gi}" data-ii="${ii}" class="varn-c-btn p-2.5 rounded-xl bg-white/5 hover:bg-teal-400/20 border border-white/10 text-center transition">
+              <button data-gi="${gi}" data-ii="${ii}" class="varn-c-btn p-2.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--accent-2-soft)] border border-[color:var(--border-subtle)] text-center transition">
                 <div class="font-devanagari text-xl font-bold">${it[0]}</div>
                 <div class="text-[11px] text-[color:var(--text-secondary)]">${it[1]}</div>
               </button>
@@ -2554,7 +2839,7 @@
       document.getElementById('quizPromptIast').textContent = currentQuiz.iast;
       const box = document.getElementById('quizOptions');
       box.innerHTML = opts.map(o => `
-        <button data-qid="${o.id}" class="q-opt w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs transition">${o.meaning}</button>
+        <button data-qid="${o.id}" class="q-opt w-full text-left p-3 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)] border border-[color:var(--border-subtle)] text-xs transition">${o.meaning}</button>
       `).join('');
       box.querySelectorAll('.q-opt').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2564,14 +2849,14 @@
           const ok = btn.dataset.qid === currentQuiz.id;
           if (ok) {
             quizScore++;
-            btn.classList.add('border-teal-400', 'bg-teal-400/20');
+            btn.classList.add('border-[color:var(--accent-2)]', 'bg-[color:var(--accent-2-soft)]');
             document.getElementById('quizFeedback').textContent = 'Correct! Sadhu!';
-            document.getElementById('quizFeedback').className = 'text-xs font-semibold text-teal-300';
+            document.getElementById('quizFeedback').className = 'text-xs font-semibold text-sage';
             AudioEngine.playBeep(660, 0.14);
           } else {
-            btn.classList.add('border-rose-400', 'bg-rose-400/20');
+            btn.classList.add('border-[color:var(--danger)]', 'bg-[color:var(--danger-soft)]');
             document.getElementById('quizFeedback').textContent = `Source: ${currentQuiz.source}`;
-            document.getElementById('quizFeedback').className = 'text-xs font-semibold text-rose-300';
+            document.getElementById('quizFeedback').className = 'text-xs font-semibold text-terra';
           }
           document.getElementById('quizScoreLabel').textContent = `Score: ${quizScore} / ${quizTotal}`;
         });
@@ -2611,7 +2896,7 @@
       const list = document.getElementById('workoutSetsList');
       list.innerHTML = todaySetsLog.length === 0
         ? `<div class="text-[color:var(--text-secondary)]">Complete a set to log it here.</div>`
-        : todaySetsLog.map(s => `<div class="p-2.5 rounded-xl bg-white/5 flex justify-between"><span><strong>${s.name}</strong> (Set ${s.set})</span><span class="text-[color:var(--accent)] font-bold">${s.reps} reps</span></div>`).join('');
+        : todaySetsLog.map(s => `<div class="p-2.5 rounded-xl bg-[color:var(--bg-secondary)] flex justify-between"><span><strong>${s.name}</strong> (Set ${s.set})</span><span class="text-[color:var(--accent)] font-bold">${s.reps} reps</span></div>`).join('');
     }
 
     function addRep() {
@@ -2705,7 +2990,7 @@
 
       const list = document.getElementById('suryaPoseList');
       list.innerHTML = SURYA_POSES.map((item, i) => `
-        <button data-si="${i}" class="surya-item w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between ${i === suryaIdx ? 'bg-amber-400/20 border border-amber-400/50 text-amber-100 font-bold' : 'bg-white/5 hover:bg-white/10'}">
+        <button data-si="${i}" class="surya-item w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between ${i === suryaIdx ? 'bg-[color:var(--accent-soft)] border border-[color:var(--accent-border)] text-ink font-bold' : 'bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]'}">
           <span>${item.step}. ${item.name.split(' (')[0]}</span>
           <span class="text-[10px] text-[color:var(--text-secondary)]">${item.breath}</span>
         </button>
@@ -2757,7 +3042,7 @@
       document.getElementById('hiitRoundReadout').textContent = `Round ${hiitCurRound} of ${totalRounds}`;
       const badge = document.getElementById('hiitPhaseBadge');
       badge.textContent = hiitInterval ? (hiitPhase === 'work' ? 'WORK HARD' : 'RECOVER') : 'READY';
-      badge.className = 'text-xs font-bold uppercase tracking-widest ' + (hiitPhase === 'work' ? 'text-rose-400' : 'text-teal-300');
+      badge.className = 'text-xs font-mono font-medium uppercase tracking-[0.16em] ' + (hiitPhase === 'work' ? 'text-saffron' : 'text-sage');
     }
 
     document.querySelectorAll('.hiit-preset').forEach(b => b.addEventListener('click', () => {
@@ -2830,7 +3115,7 @@
           <div>
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold">${w.title}</h3>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-400/15 text-rose-300">${w.tag}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full sage-chip">${w.tag}</span>
             </div>
             <p class="text-xs text-[color:var(--text-secondary)] mt-1.5">${w.desc}</p>
           </div>
@@ -2958,8 +3243,8 @@
       const pGrid = document.getElementById('spokenPhrasesGrid');
       if (pGrid) {
         pGrid.innerHTML = SPOKEN_PHRASES.map((p, idx) => `
-          <button data-sp="${idx}" class="sp-btn text-left p-3.5 rounded-xl bg-white/5 hover:bg-amber-400/15 border border-white/10 transition space-y-1">
-            <div class="font-devanagari text-base font-bold text-amber-100">${p.deva}</div>
+          <button data-sp="${idx}" class="sp-btn text-left p-3.5 rounded-xl bg-[color:var(--bg-secondary)] hover:bg-[color:var(--accent-soft)] border border-[color:var(--border-subtle)] transition space-y-1">
+            <div class="font-devanagari text-base font-bold text-ink">${p.deva}</div>
             <div class="text-xs italic text-[color:var(--accent-2)]">${p.iast}</div>
             <div class="text-xs font-semibold">${p.meaning}</div>
             <div class="text-[10px] text-[color:var(--text-secondary)]">${p.note}</div>
@@ -2973,11 +3258,11 @@
       const sGrid = document.getElementById('sandhiRulesGrid');
       if (sGrid) {
         sGrid.innerHTML = SANDHI_RULES.map(r => `
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+          <div class="p-4 rounded-xl bg-[color:var(--bg-secondary)] border border-[color:var(--border-subtle)] space-y-1.5">
             <div class="text-xs font-bold text-[color:var(--accent)]">${r.name}</div>
-            <div class="text-[11px] font-mono px-2 py-1 rounded bg-black/30 text-teal-200">${r.formula}</div>
+            <div class="text-[11px] font-mono px-2 py-1 rounded bg-[color:var(--bg-input)] text-sage">${r.formula}</div>
             <p class="text-xs text-[color:var(--text-secondary)]">${r.rule}</p>
-            <div class="font-devanagari text-xs text-amber-100 pt-1">${r.ex}</div>
+            <div class="font-devanagari text-xs text-ink pt-1">${r.ex}</div>
           </div>
         `).join('');
       }
@@ -3205,10 +3490,10 @@
         const btn = document.getElementById('voiceMicToggleBtn');
         badge.textContent = msg;
         if (st === 'listening') {
-          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-[color:var(--accent-2)] animate-pulse';
           btn.innerHTML = `<i data-lucide="mic-off" class="w-3.5 h-3.5"></i> Stop Voice`;
         } else {
-          dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-[color:var(--text-tertiary)]';
           btn.innerHTML = `<i data-lucide="mic" class="w-3.5 h-3.5"></i> Start Voice`;
           if (st === 'unsupported' || st === 'blocked') {
             document.getElementById('voiceSimBar').classList.remove('hidden');
@@ -3246,7 +3531,7 @@
       { title: 'Spoken Sanskrit & Sandhi Lab', view: 'sanskrit', sub: 'grammar', desc: 'Study 20 verified Bhagavad Gita, Vedic Mantra, and Subhashita verses with word-by-word Padaccheda, practice the Devanagari Varnamala, and master everyday spoken phrases plus core Sandhi rules.', tip: 'Click any spoken Sanskrit phrase tile to hear its pronunciation aloud.' },
       { title: 'Hands-Free Voice Rep Counting', view: 'workout', sub: 'reps', desc: 'Keep your hands on the mat with Hands-Free Voice Counting—say "one, two, three", "ek, do, teen", "rep", or "set done" to log sets and trigger rest timers without touching your screen.', tip: 'Click Start Voice (or Test Voice) and tap "One" or "Set done" to see hands-free counting live.' },
       { title: 'Layer Your Soundscape Mixer', view: 'pranayam', sub: 'protocols', desc: 'Open the Soundscape Mixer from the top bar anytime to blend a C# or D Tanpura drone, 432Hz/528Hz/Theta binaural beats, singing bowls, and spoken voice guidance across every module.', tip: 'Click Soundscape in the top bar and tap Test Singing Bowl & Voice.' },
-      { title: 'Set the Mood with Themes', view: 'dashboard', sub: null, desc: 'Switch effortlessly between Midnight Indigo, Sacred Saffron, and pure AMOLED Black palettes to match Brahma Muhurta, daytime study, or late-evening relaxation.', tip: 'Click the Palette icon in the top-right corner to cycle themes right now.' }
+      { title: 'Set the Mood with Themes', view: 'dashboard', sub: null, desc: 'Switch effortlessly between Sandhya Warm Dark, Serene Parchment Light, and Quiet Obsidian palettes to match Brahma Muhurta, daytime study, or late-evening stillness.', tip: 'Click the Palette icon in the top-right corner to cycle themes right now.' }
     ];
 
     let tourIdx = 0;
