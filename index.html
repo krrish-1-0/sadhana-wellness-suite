@@ -31,7 +31,7 @@
       --border-strong: rgba(242, 236, 227, 0.16);
       --text-primary: #f2ece3;
       --text-secondary: #9a8d7e;
-      --text-tertiary: #75695c;
+      --text-tertiary: #9D8F7F;
       --accent: #d48a29;
       --accent-hover: #df9638;
       --accent-soft: rgba(212, 138, 41, 0.12);
@@ -66,7 +66,7 @@
       --border-strong: rgba(42, 36, 31, 0.18);
       --text-primary: #2a241f;
       --text-secondary: #6f6255;
-      --text-tertiary: #8d7f70;
+      --text-tertiary: #6B5D50;
       --accent: #b87118;
       --accent-hover: #a56414;
       --accent-soft: rgba(184, 113, 24, 0.09);
@@ -101,7 +101,7 @@
       --border-strong: rgba(242, 236, 227, 0.15);
       --text-primary: #f2ece3;
       --text-secondary: #9a8d7e;
-      --text-tertiary: #6e6357;
+      --text-tertiary: #9A8E80;
       --accent: #d48a29;
       --accent-hover: #df9638;
       --accent-soft: rgba(212, 138, 41, 0.13);
@@ -2073,7 +2073,7 @@
         list.innerHTML = state.sessions.slice(0, 10).map(item => `
           <div class="py-2.5 flex items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded surface-muted text-saffron mr-2.5">${item.pillar}</span>
+              <span class="text-xs font-mono uppercase tracking-wider px-2 py-0.5 rounded surface-muted text-saffron mr-2.5">${item.pillar}</span>
               <span class="font-semibold text-xs sm:text-sm">${item.title}</span>
               <span class="text-xs text-[color:var(--text-secondary)] ml-1.5">${item.detail}</span>
             </div>
@@ -2199,12 +2199,12 @@
           <button data-pid="${p.id}" class="proto-card w-full text-left glass-card rounded-2xl p-4 transition ${active ? 'border-[color:var(--accent-2)] bg-[color:var(--accent-2-soft)]' : 'hover:border-[color:var(--border-strong)]'}">
             <div class="flex items-center justify-between gap-2">
               <div class="font-semibold text-sm">${p.name}</div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background:${p.accentColor}22;color:${p.accentColor}">${p.defaultRounds} rounds</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:${p.accentColor}22;color:${p.accentColor}">${p.defaultRounds} rounds</span>
             </div>
             <div class="text-[11px] text-[color:var(--text-secondary)] mt-0.5">${p.sanskritName}</div>
             <p class="text-xs text-[color:var(--text-secondary)] mt-2 line-clamp-2">${p.description}</p>
             <div class="flex flex-wrap gap-1 mt-2.5">
-              ${p.benefits.map(b => `<span class="text-[10px] px-2 py-0.5 rounded bg-[color:var(--bg-secondary)]">${b}</span>`).join('')}
+              ${p.benefits.map(b => `<span class="text-xs px-2 py-0.5 rounded bg-[color:var(--bg-secondary)]">${b}</span>`).join('')}
             </div>
           </button>
         `;
@@ -2992,7 +2992,7 @@
       list.innerHTML = SURYA_POSES.map((item, i) => `
         <button data-si="${i}" class="surya-item w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between ${i === suryaIdx ? 'bg-[color:var(--accent-soft)] border border-[color:var(--accent-border)] text-ink font-bold' : 'bg-[color:var(--bg-secondary)] hover:bg-[color:var(--bg-elevated)]'}">
           <span>${item.step}. ${item.name.split(' (')[0]}</span>
-          <span class="text-[10px] text-[color:var(--text-secondary)]">${item.breath}</span>
+          <span class="text-xs text-[color:var(--text-secondary)]">${item.breath}</span>
         </button>
       `).join('');
       list.querySelectorAll('.surya-item').forEach(b => b.addEventListener('click', () => {
@@ -3247,7 +3247,7 @@
             <div class="font-devanagari text-base font-bold text-ink">${p.deva}</div>
             <div class="text-xs italic text-[color:var(--accent-2)]">${p.iast}</div>
             <div class="text-xs font-semibold">${p.meaning}</div>
-            <div class="text-[10px] text-[color:var(--text-secondary)]">${p.note}</div>
+            <div class="text-xs text-[color:var(--text-secondary)]">${p.note}</div>
           </button>
         `).join('');
         pGrid.querySelectorAll('.sp-btn').forEach(b => b.addEventListener('click', () => {
