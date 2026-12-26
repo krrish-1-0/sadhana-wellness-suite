@@ -181,7 +181,7 @@ export function App() {
       <header className="sticky top-0 z-30 backdrop-blur-xl bg-[#060913]/80 border-b border-slate-800/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400/25 to-amber-400/20 border border-teal-400/40 flex items-center justify-center shadow-[0_0_20px_rgba(45,212,191,0.2)]">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400/25 to-amber-400/20 border border-teal-400/40 flex items-center justify-center shadow-sm">
               <Sparkles className="w-5 h-5 text-teal-300" />
             </div>
             <div>
@@ -252,7 +252,7 @@ export function App() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap transition border ${
                   active
-                    ? 'bg-teal-400/15 border-teal-400/45 text-teal-200 shadow-[0_0_18px_rgba(45,212,191,0.12)]'
+                    ? 'bg-teal-400/15 border-teal-400/45 text-teal-200 shadow-sm'
                     : 'bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/50'
                 }`}
               >
@@ -490,7 +490,7 @@ export function App() {
                         spokenAffirmations: reikiAffirmations,
                       })
                     }
-                    className="px-5 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-sm flex items-center gap-2 shadow-[0_0_24px_rgba(45,212,191,0.3)] transition"
+                    className="px-5 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-sm flex items-center gap-2 shadow-sm transition"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     Begin Reiki Session

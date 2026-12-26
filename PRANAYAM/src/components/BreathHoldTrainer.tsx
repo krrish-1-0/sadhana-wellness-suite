@@ -82,7 +82,7 @@ export const BreathHoldTrainer: React.FC<BreathHoldTrainerProps> = ({
           <div
             className={`absolute inset-0 rounded-full border-2 transition-all duration-500 ${
               running
-                ? 'border-amber-400/70 shadow-[0_0_45px_rgba(234,179,8,0.28)] scale-105'
+                ? 'border-amber-400/70 shadow-sm scale-105'
                 : 'border-teal-400/30'
             }`}
           />
@@ -102,7 +102,7 @@ export const BreathHoldTrainer: React.FC<BreathHoldTrainerProps> = ({
             <button
               type="button"
               onClick={handleStart}
-              className="px-6 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-sm flex items-center gap-2 shadow-[0_0_24px_rgba(45,212,191,0.35)] transition"
+              className="px-6 py-3 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-sm flex items-center gap-2 shadow-sm transition"
             >
               <Play className="w-4 h-4 fill-current" />
               Start Retention Test
@@ -111,7 +111,7 @@ export const BreathHoldTrainer: React.FC<BreathHoldTrainerProps> = ({
             <button
               type="button"
               onClick={handleStop}
-              className="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm flex items-center gap-2 shadow-[0_0_24px_rgba(234,179,8,0.35)] transition"
+              className="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm flex items-center gap-2 shadow-sm transition"
             >
               <Square className="w-4 h-4 fill-current" />
               Release & Save Score

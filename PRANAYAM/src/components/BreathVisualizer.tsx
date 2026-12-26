@@ -226,7 +226,7 @@ export const BreathVisualizer: React.FC<BreathVisualizerProps> = ({
           <div className="mb-2 flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/75 border border-teal-400/30 text-xs uppercase tracking-widest text-teal-300">
             <span
               className={`w-2 h-2 rounded-full ${
-                nostril === 'left' || nostril === 'both' ? 'bg-teal-400 shadow-[0_0_8px_#2dd4bf]' : 'bg-slate-600'
+                nostril === 'left' || nostril === 'both' ? 'bg-teal-400 shadow-sm' : 'bg-slate-600'
               }`}
             />
             <span>
@@ -234,7 +234,7 @@ export const BreathVisualizer: React.FC<BreathVisualizerProps> = ({
             </span>
             <span
               className={`w-2 h-2 rounded-full ${
-                nostril === 'right' || nostril === 'both' ? 'bg-amber-400 shadow-[0_0_8px_#eab308]' : 'bg-slate-600'
+                nostril === 'right' || nostril === 'both' ? 'bg-amber-400 shadow-sm' : 'bg-slate-600'
               }`}
             />
           </div>

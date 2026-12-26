@@ -29,7 +29,7 @@ export const ChakraBodyMap: React.FC<ChakraBodyMapProps> = ({
           className="absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-700"
           style={{ backgroundColor: activeChakra.color }}
         />
-        <svg viewBox="0 0 220 320" className="w-44 h-64 sm:w-60 sm:h-80 drop-shadow-[0_0_24px_rgba(45,212,191,0.18)]">
+        <svg viewBox="0 0 220 320" className="w-44 h-64 sm:w-60 sm:h-80 drop-shadow-sm">
           {/* Meditating Silhouette */}
           <defs>
             <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
