@@ -430,6 +430,13 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -2099,6 +2106,8 @@
           sadhanaChart.data.datasets[0].data = counts;
           sadhanaChart.update();
         } else {
+          const existing = typeof Chart.getChart === 'function' ? Chart.getChart(canvas) : null;
+          if (existing) existing.destroy();
           sadhanaChart = new Chart(canvas, {
             type: 'bar',
             data: {
