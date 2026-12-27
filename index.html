@@ -437,6 +437,15 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    /* === Sadhana Wellness Suite: Unified Pillar Polish (Safe Drop-In) === */
+    html { scroll-behavior: smooth; }
+    :focus-visible { outline: 2px solid var(--accent, #d48a29); outline-offset: 3px; }
+    [lang="sa"], [lang="hi"], .devanagari, .font-devanagari { line-height: 1.78; text-rendering: optimizeLegibility; }
+    time, [class*="timer"], [class*="count"] { font-variant-numeric: tabular-nums; }
+    a, button, [role="button"] { min-height: 44px; touch-action: manipulation; transition: transform 200ms ease, box-shadow 220ms ease, border-color 200ms ease; }
+    @media (hover: hover) { a:hover, button:hover { box-shadow: 0 10px 28px -18px rgba(212, 138, 41, 0.45); } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
   </style>
     <meta name="description" content="Sadhana Studio — Unified 4-pillar wellness suite combining Pranayama & Reiki, 108-Bead Naam Jap, Sanskrit Shloka Studio, and Workout counter." />
     <meta property="og:type" content="website" />
